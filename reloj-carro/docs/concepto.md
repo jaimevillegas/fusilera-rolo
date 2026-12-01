@@ -53,7 +53,7 @@ IO8 (pad de la pantalla) ─► transistor ─► buzzer (de 5 V)
 | Polaridad inversa | Schottky de ≥ 60 V en SMA (p. ej. `SS26`) | Por verificar. El recorte del TVS llega a 53 V |
 | Fusible de entrada | 1206 de ≈ 0,5–1 A y **≥ 63 V DC** | Los 1206 comunes son de 32 V y no sirven. Por verificar |
 | Limitador de arranque (NTC `RT1` del módulo) | **No se usa** | Con la capacidad de entrada reducida no compensa el espacio (el NTC es un disco de 9 mm) |
-| Condensadores de entrada | Cerámicos 100 V (2,2 µF en 1210, 1 µF en 0805 pegado al CI) y un electrolítico SMD de ≈ 47 µF / 63 V | Tensión ≥ 63 V por el TVS. Dimensiones por verificar |
+| Condensadores de entrada | Cerámicos 100 V (2,2 µF en 1210, 1 µF en 0805 pegado al CI) y un electrolítico SMD de ≈ 47 µF / 63 V, más `C16` de 220 µF / 63 V (12,5 × 13,5 mm, añadido el 1 dic para el arranque del motor) | Tensión ≥ 63 V por el TVS. Dimensiones por verificar |
 | Buck | `LM5164DDA` (HSOP-8, 100 V, 1 A), `L1` 22 µH | Misma red que el módulo (verificada contra la hoja). El inductor puede ser más pequeño que el de 6,3 × 6,3 mm: corriente de saturación ≥ 1,2 A, por elegir |
 | LDO 3,3 V | `AP2112K-3.3` (SOT-23-5) | Basta para la carga propia de unos pocos mA. No sirve para alimentar la pantalla por el puente (calor): ese puente es solo para pruebas |
 | ADC | `ADS1115IDGSR` (VSSOP-10, 3 × 3 mm) | Confirmado en TI: alimentación 2–5,5 V, entradas −0,3 V a VDD + 0,3 V. Código de LCSC sin confirmar |

@@ -6,7 +6,13 @@ Orden de revisión: 1 entrada y protección · 2 buck a 5 V · 3 LDO a 3,3 V · 
 
 ## Decisiones diferidas
 
-- **Reinicio al arrancar el motor (bloque 2, hallazgo 6): decidido el 1 dic, se añade un condensador grande en `VIN_D`.** Se eligió la FOLLON `EFVM063ADA221M10B0` (LCSC C22387791) en la cara B (el usuario confirma que admite 10,5 mm), pero **queda descartada (1 dic)**: la hoja de la serie FVM que aportó el usuario cubre solo 6,3 a 50 V y su tabla llega a 220 µF en 50 V (8 × 10,5), así que no respalda los 63 V del listado; 50 V no aguanta el recorte del TVS (≈ 53 V). **Sin pieza elegida.** También descartada la FOLLON `EFVZ063ADA221M10B0`: la hoja de la serie FVZ cubre solo 6,3 a 50 V (220 µF 50 V es 10 × 10,5, 0,30 Ω, 500 mA). En 10 × 10,5 no hay respaldo documental para 220 µF a 63 V. En estudio: 220 µF 50 V FVZ (≈ 19 ms, la tensión de recorte del TVS, ≈ 53 V, queda sobre la nominal y la hoja no da tensión de pico) o menos capacidad a 63 V (≈ 9–11 ms). Un radial THT de 10 mm no cabe. **1 dic: el usuario confirma que la cara B admite 13,5 mm; en estudio la Panasonic `EEE-FK1J221AQ` (220 µF 63 V, 12,5 × 13,5).** **Pieza confirmada con las hojas aportadas:** `EEE-FK1J221AQ`, 63 V, 220 µF, H13 (12,5 × 13,5), 800 mA, 0,16 Ω a 100 kHz, 105 °C 5000 h, AEC-Q200. Pads recomendados por Panasonic (H13): separación 4,0, largo 5,7, ancho 2,0 mm. Con la huella y su patio, centro (110,5; 95,2) con el + arriba, estorban `D4`, `D5` y `D7` (BAT54S), que caben cerca de (110,8; 104,8), (114,7; 103,9) y (110,5; 108,4). Con ≈ 275 µF en `VIN_D` se estiman ≈ 19 ms de aguante con 0,65 W. Pendientes: elegir condensador con hoja que respalde 63 V; fusible `F1` lento (el pico de conexión a 32 V se estima en ≈ 0,35 A²s, por verificar contra el I²t del fusible elegido); opcional `R2` 270 k → 300 k para bajar el apagado a ≈ 6,5 V de batería (por verificar el mínimo de entrada del LM5164); medir el arranque en el carro.
+- **Reinicio al arrancar el motor (bloque 2, hallazgo 6): decidido y aplicado el 1 dic.** Se añade un condensador de reserva en `VIN_D`.
+  - **Pieza:** `C16`, Panasonic `EEE-FK1J221AQ`, 220 µF 63 V, H13 (12,5 × 13,5 mm), 800 mA, 0,16 Ω a 100 kHz, 105 °C 5000 h, AEC-Q200 (hoja aportada por el usuario). La cara B admite 13,5 mm.
+  - **Huella:** `fusilera:CP_Elec_12.5x13.5`, con los pads recomendados por Panasonic (separación 4,0, largo 5,7, ancho 2,0 mm); el chaflán del cuerpo es aproximado.
+  - **Cambios:** `C16` sin cablear y aparcado fuera del contorno; `F1` 2 A lento; `R2` 300 k.
+  - **Colocación propuesta** (cara B): `C16` en (110,5; 95,2) con el + arriba; mover `D4` a ≈ (110,8; 104,8), `D5` a ≈ (114,7; 103,9) y `D7` a ≈ (110,5; 108,4). El + queda a ≈ 16 mm del cobre de `VIN_D`: pista de 1 mm o más.
+  - **Descartadas:** FOLLON `EFVM063ADA221M10B0` y `EFVZ063ADA221M10B0`: las hojas de las series FVM y FVZ cubren solo 6,3 a 50 V.
+  - **Pendientes:** conectar y colocar `C16`; verificar el I²t de `F1`, el mínimo de entrada del LM5164 y el arranque en el carro.
 
 ---
 
@@ -16,9 +22,10 @@ Cadena: `J1` (+12 V, red `VIN_BORNE`) → `F1` (fusible) → `VIN_F` → `D1` (S
 
 | Pieza | Función |
 |---|---|
-| `F1` fusible 1206 | Se abre ante un cortocircuito aguas abajo. Debe soportar ≥ 63 V DC |
+| `F1` fusible 1206, 2 A lento, 63 V | Se abre ante un cortocircuito aguas abajo. Lento para soportar el pico de carga de `C16` (propuesta: Littelfuse `0468002.NR`, I²t por verificar) |
 | `D1` SS26 (60 V) | Polaridad invertida: bloquea si se cruzan los cables. Cae ≈ 0,4–0,5 V |
 | `D2` SMAJ33A | Recorta picos del carro. VWM 33 V > 32 V continuos. Va **después** de `D1` para que en polaridad invertida no conduzca hacia el fusible |
+| `C16` 220 µF 63 V | Reserva para el arranque del motor: Panasonic `EEE-FK1J221AQ`, 12,5 × 13,5 mm, cara B |
 | `C1` 47 µF 63 V | Reserva de energía (electrolítico) |
 | `C2`, `C3` 2,2 µF 100 V (1210) | Filtrado de entrada |
 | `C4` 1 µF 100 V (0805) | Lazo rápido del LM5164: pegado a sus pines `VIN`/GND |
@@ -28,7 +35,7 @@ Cadena: `J1` (+12 V, red `VIN_BORNE`) → `F1` (fusible) → `VIN_F` → `D1` (S
 1. **El TVS del módulo de poder (SMBJ24A) no sirve aquí**: conduciría con 32 V continuos. Se usa SMAJ33A (recorta ≈ 53 V a 7,5 A, dato de listados, por verificar), por debajo de los 100 V del LM5164 y de los condensadores de 63/100 V.
 2. **Con la batería en 9 V, el buck recibe ≈ 8,5 V** por la caída de `D1`.
 3. **Pendiente: capacidad para el arranque del motor** (ver el hallazgo 6 del bloque 2: la cifra concreta sale de ahí).
-4. **Pendiente: elegir el fusible exacto** (≥ 63 V DC, corriente por definir).
+4. **Fusible (1 dic):** 2 A lento, 63 V, porque `C16` carga sin limitador; el pico a 32 V se estima en ≈ 0,35 A²s. **Por verificar** el I²t de `0468002.NR` en su hoja (Littelfuse bloqueó la descarga) y medir la conexión en banco.
 5. **Por verificar:** un TVS de 400 W puede quedarse corto en un *load dump* severo de 24 V.
 
 ---
@@ -41,7 +48,7 @@ Convierte `VIN_D` (≈ 8,5–31,5 V) en **+5 V** con `U1` (LM5164DDA, 100 V, 1 A
 |---|---|---|
 | Salida | `R4` 301 k (+5V→FB), `R5` 95,3 k (FB→GND) | 1,2 × (1 + 301/95,3) ≈ **4,99 V** |
 | Frecuencia | `R6` 31,6 k (RON→GND) | ≈ **396 kHz** a 5 V |
-| Arranque / apagado por subtensión | `R1` 1 M (VIN_D→EN), `R2` 270 k (EN→GND) | Arranca a ≈ 7,1 V de entrada y se apaga a ≈ 6,6 V (umbral de `EN` 1,5 V subiendo, 1,4 V bajando) |
+| Arranque / apagado por subtensión | `R1` 1 M (VIN_D→EN), `R2` 300 k (EN→GND) | Arranca a ≈ 6,5 V de entrada y se apaga a ≈ 6,1 V (umbral de `EN` 1,5 V subiendo, 1,4 V bajando) |
 | Arranque del interruptor superior | `C5` 2,2 nF (BST→SW) | Condensador de bootstrap |
 | Ondulación para el lazo | `R3` 390 k (SW→RIPPLE), `C6` 1 nF (RIPPLE→+5V), `C7` 82 pF (RIPPLE→FB) | El control es de tiempo de encendido constante y necesita una ondulación en `FB`; esta red la inyecta desde `SW` |
 | Filtro de salida | `L1` 22 µH, `C8` 22 µF 16 V | Inductor provisional `FNR5040S`: corriente de saturación ≥ 1,2 A |
@@ -53,7 +60,8 @@ La red +5 V alimenta: `L1`, `C8`, `R4`, `C6`, la entrada del LDO (`U2`, `C9`), e
 ### Hallazgos
 
 6. **Caída del arranque del motor.** El umbral de apagado es ≈ 6,6 V en `VIN_D`; como `D1` resta ≈ 0,45 V, el reloj se apaga cuando la batería baja de ≈ 7,1 V. Con ≈ 55 µF de entrada (`C1`…`C4`), de 11,5 V a 6,6 V se entregan ≈ 2,5 mJ: unos **3–4 ms** con ≈ 0,6–0,7 W de entrada (estimación). Un arranque de 12 V suele bajar a 6–9 V durante decenas de ms, así que **el reloj se reiniciará al arrancar el motor** salvo que se aumente la capacidad o se acepte el reinicio. Es la pregunta abierta nº 2 del concepto; sigue sin decidir. En un camión de 24 V el hundimiento rara vez baja de ≈ 12 V y no debería afectar.
-7. **El módulo de poder se verificó hasta 24 V; este diseño llega a 32 V.** Por verificar contra la hoja del LM5164: tensión máxima del pin `EN` (con 32 V en `VIN_D`, el divisor lo deja en ≈ 6,7 V) y tiempo mínimo de encendido (a 32 V el tiempo de encendido es ≈ 0,4 µs).
+    **Actualización 1 dic:** con `R2` = 300 k el apagado baja a ≈ 6,1 V en `VIN_D` (≈ 6,5 V de batería) y el arranque a ≈ 6,5 V (≈ 7,0 V de batería); con `C16` hay ≈ 275 µF y el aguante estimado sube a ≈ 20 ms. El LM5164 admite desde 6 V: **por verificar** que a 6,1 V siga dando 5 V con la carga real, y medir el arranque en el carro.
+7. **El módulo de poder se verificó hasta 24 V; este diseño llega a 32 V.** Por verificar contra la hoja del LM5164: tensión máxima del pin `EN` (con 32 V en `VIN_D`, el divisor lo deja en ≈ 7,3 V) y tiempo mínimo de encendido (a 32 V el tiempo de encendido es ≈ 0,4 µs).
 8. **Inductor provisional.** `L_Changjiang_FNR5040S` es la huella del módulo (6,3 × 6,3 mm); para ganar espacio se puede buscar uno más pequeño con corriente de saturación ≥ 1,2 A.
 9. **Carga real baja.** La pantalla consume ≈ 100 mA a 5 V, muy por debajo del 1 A del buck. Comportamiento a carga ligera y eficiencia: por verificar con la hoja.
 10. **Por verificar en banco:** la pantalla, alimentada por su conector de batería, pasa por el IP5306 (cargador de Li-ion con boost). Que acepte 5 V ahí y no se apague con carga ligera está sin confirmar; ese es el motivo del puente `R9` (0 Ω, **no montar**) hacia el pin 3V3 de `J7`, que es la vía alternativa para probar en banco. Con `R9` montado se puentean dos reguladores sobre el mismo riel y el LDO (`U2`) se calentaría alimentando la pantalla (≈ 0,25 A a 5 → 3,3 V). Si el pin 3V3 de la pantalla es una salida o una entrada también está por confirmar.

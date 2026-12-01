@@ -7609,7 +7609,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5-1A 63V"
+		(property "Value" "2A lento 63V"
 			(at 92.71 55.88 0)
 			(effects
 				(font
@@ -8689,7 +8689,7 @@
 				)
 			)
 		)
-		(property "Value" "270k"
+		(property "Value" "300k"
 			(at 54.61 119.38 0)
 			(effects
 				(font
@@ -16199,6 +16199,66 @@
 			)
 			(hide yes)
 		)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 193.04 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3846c1e9-ab68-5453-a70c-1426f12a69ec")
+		(property "Reference" "C16"
+			(at 196.85 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220uF 63V"
+			(at 196.85 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "fusilera:CP_Elec_12.5x13.5"
+			(at 196.85 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 196.85 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6e956e98-462b-4c9d-a279-e3c392a79e74")
+		)
+		(pin "2"
+			(uuid "40bbeaaa-f882-4012-aa3c-a2370a7956cb")
+		)
+		(instances
+			(project "reloj-carro"
+				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
+					(reference "C16")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(sheet_instances

@@ -38,7 +38,7 @@ PARTES = [
     # entrada y protecciones
     ("J1", "Connector:Screw_Terminal_01x01", "tornillo M3 +12V", TORN, 25.4, 50.8, {1: "VIN_BORNE"}),
     ("J2", "Connector:Screw_Terminal_01x01", "tornillo M3 GND", TORN, 25.4, 76.2, {1: "GND"}),
-    ("F1", "Device:Fuse", "0.5-1A 63V", "Fuse:Fuse_1206_3216Metric", 88.9, 50.8, {1: "VIN_BORNE", 2: "VIN_F"}),
+    ("F1", "Device:Fuse", "2A lento 63V", "Fuse:Fuse_1206_3216Metric", 88.9, 50.8, {1: "VIN_BORNE", 2: "VIN_F"}),
     ("D1", "Device:D_Schottky", "SS26", "Diode_SMD:D_SMA", 139.7, 50.8, {2: "VIN_F", 1: "VIN_D"}),
     ("D2", "Device:D_Zener", "SMAJ33A", "Diode_SMD:D_SMA", 165.1, 50.8, {1: "VIN_D", 2: "GND"}),
     ("C1", "Device:C_Polarized", "47uF 63V", "Capacitor_SMD:CP_Elec_6.3x7.7", 215.9, 50.8, {1: "VIN_D", 2: "GND"}),
@@ -46,9 +46,11 @@ PARTES = [
     ("C3", "Device:C", "2.2uF 100V X7R", "Capacitor_SMD:C_1210_3225Metric", 266.7, 50.8, {1: "VIN_D", 2: "GND"}),
     # cerámico pegado a VIN y GND del LM5164 (lazo de conmutación corto, hoja del LM5164 7.4.1.1)
     ("C4", "Device:C", "1uF 100V X7R", "Capacitor_SMD:C_0805_2012Metric", 292.1, 50.8, {1: "VIN_D", 2: "GND"}),
+    # reserva para el arranque del motor: Panasonic EEE-FK1J221AQ (D12,5 x 13,5 mm), cara trasera
+    ("C16", "Device:C_Polarized", "220uF 63V", "fusilera:CP_Elec_12.5x13.5", 193.04, 55.88, {1: "VIN_D", 2: "GND"}),
     # buck de 5 V (misma red que el módulo de poder)
     ("R1", "Device:R", "1M", "Resistor_SMD:R_0805_2012Metric", 25.4, 114.3, {1: "VIN_D", 2: "EN"}),
-    ("R2", "Device:R", "270k", "Resistor_SMD:R_0805_2012Metric", 50.8, 114.3, {1: "EN", 2: "GND"}),
+    ("R2", "Device:R", "300k", "Resistor_SMD:R_0805_2012Metric", 50.8, 114.3, {1: "EN", 2: "GND"}),
     ("C5", "Device:C", "2.2nF 50V X7R", "Capacitor_SMD:C_0805_2012Metric", 76.2, 114.3, {1: "BST", 2: "SW"}),
     ("R3", "Device:R", "390k", "Resistor_SMD:R_0805_2012Metric", 101.6, 114.3, {1: "SW", 2: "RIPPLE"}),
     ("C6", "Device:C", "1nF", "Capacitor_SMD:C_0805_2012Metric", 127.0, 114.3, {1: "RIPPLE", 2: "+5V"}),
