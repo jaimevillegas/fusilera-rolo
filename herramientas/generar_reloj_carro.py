@@ -60,7 +60,7 @@ PARTES = [
     ("U1", "Regulator_Switching:LM5164DDA", "LM5164DDA", "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm", 63.5, 177.8,
      {1: "GND", 9: "GND", 2: "VIN_D", 3: "EN", 4: "RON", 5: "FB", 7: "BST", 8: "SW"}),
     ("C8", "Device:C", "22uF 16V X7R", "Capacitor_SMD:C_1206_3216Metric", 127.0, 177.8, {1: "+5V", 2: "GND"}),
-    # LDO de 3,3 V (solo ADC, pull-ups y buzzer)
+    # LDO de 3,3 V (solo ADC y pull-ups de I2C y de sondas)
     ("U2", "Regulator_Linear:AP2112K-3.3", "AP2112K-3.3", SOT + ":SOT-23-5", 165.1, 177.8,
      {1: "+5V", 3: "+5V", 2: "GND", 5: "+3.3V"}),
     ("C9", "Device:C", "1uF", "Capacitor_SMD:C_0805_2012Metric", 190.5, 177.8, {1: "+5V", 2: "GND"}),
@@ -74,7 +74,7 @@ PARTES = [
     ("R9", "Device:R", "0R (no montar)", "Resistor_SMD:R_0805_2012Metric", 177.8, 241.3, {1: "+3.3V", 2: "DISP_3V3"}),
     ("J7", "Connector_Generic:Conn_01x04", "Enlace_pantalla", SH % (4, 4), 215.9, 241.3,
      {1: "GND", 2: "DISP_3V3", 3: "I2C_SDA", 4: "I2C_SCL"}),
-    ("J8", "Connector_Generic:Conn_01x02", "Bateria_pantalla_5V", SH % (2, 2), 254.0, 241.3, {1: "+5V", 2: "GND"}),
+    ("J8", "Connector_Generic:Conn_01x02", "Bateria_pantalla_5V", SH % (2, 2), 254.0, 241.3, {1: "GND", 2: "+5V"}),
     ("TP1", "Connector:TestPoint", "IO8", "TestPoint:TestPoint_Pad_D1.5mm", 292.1, 241.3, {1: "IO8"}),
     ("TP2", "Connector:TestPoint", "+5V", "TestPoint:TestPoint_Pad_D1.5mm", 304.8, 241.3, {1: "+5V"}),
     ("TP3", "Connector:TestPoint", "+3V3", "TestPoint:TestPoint_Pad_D1.5mm", 317.5, 241.3, {1: "+3.3V"}),

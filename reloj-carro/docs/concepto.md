@@ -36,11 +36,11 @@ PCB circular de **≤ 40 mm de diámetro**, 2 capas, componentes a ambas caras, 
 A1..A4 ─ Rs ─┬─► ADS1115 (I2C) ─► TX/RX del conector (como SDA/SCL)
 sensor──┘ Rup THT a 3V3
 +12V ─► fusible ─► diodo/TVS ─► LM5164 ─► 5 V ─► conector de batería de la pantalla
-                                    └─► LDO ─► 3V3 (ADS1115, pull-ups de sensores, driver del buzzer)
-IO8 (pad de la pantalla) ─► transistor ─► buzzer
+                                    └─► LDO ─► 3V3 (ADS1115, pull-ups de I2C y de sensores)
+IO8 (pad de la pantalla) ─► transistor ─► buzzer (de 5 V)
 ```
 
-- El 3,3 V propio solo alimenta al ADC, los pull-ups de las sondas y el buzzer (unos pocos mA), así que un LDO pequeño no se calienta.
+- El 3,3 V propio solo alimenta al ADC y los pull-ups de I2C y de las sondas (unos pocos mA), así que un LDO pequeño no se calienta. El buzzer y su transistor **no** cuelgan de este riel: el buzzer va a +5 V y la base del transistor la maneja `IO8` (lógica de 3,3 V de la pantalla).
 - El pin `3.3V` del conector de 4 pines queda con un **puente de 0 Ω sin montar** para decidir en el banco si se conecta o no.
 
 ## Piezas propuestas (24 nov)
@@ -58,7 +58,7 @@ IO8 (pad de la pantalla) ─► transistor ─► buzzer
 | LDO 3,3 V | `AP2112K-3.3` (SOT-23-5) | Basta para la carga propia de unos pocos mA. No sirve para alimentar la pantalla por el puente (calor): ese puente es solo para pruebas |
 | ADC | `ADS1115IDGSR` (VSSOP-10, 3 × 3 mm) | Confirmado en TI: alimentación 2–5,5 V, entradas −0,3 V a VDD + 0,3 V. Código de LCSC sin confirmar |
 | Enlace a la pantalla | `SM04B-SRSS-TB(LF)(SN)`, JST-SH 1,0 mm, 4 pines, SMD ([LCSC C160404](https://www.lcsc.com/product-detail/C160404.html)) | Confirmado en LCSC (≈ 1 A por pin). El paso 1,0 mm de la pantalla viene del teardown |
-| Alimentación a la pantalla | **`SM02B-SRSS-TB(LF)(SN)`** (JST SH 1,0 mm, 2 pines, lateral, [LCSC C160402](https://www.lcsc.com/product-detail/C160402.html)) y un cable SH de 2 pines con enchufe en ambos extremos. Alternativa: 2 pads para soldar cables | **Decidido** el 24 nov tras confirmar 2 pines (cuerpo ≈ 4,3 mm sin salientes). Familia SH por confirmar con el plano de JST. Con un cable 1:1, el pin 1 de la PCB debe ser +5 V para coincidir con `BAT+` de la pantalla | El conector de batería de la pantalla es blanco, de 2 pines, con serigrafía `BAT+` en un pin. El teardown decía 1,25 mm, pero **medido en la pantalla real el paso es 1,0 mm** (24 nov): apunta a JST SH, no a GH. Medidas del conector con las dos salientes laterales: 8,3 mm de ancho, 4,5 mm de alto, 3,3 mm de fondo. El ancho parece grande para 2 pines: falta confirmar cuántos pines tiene y la familia. La PCB no depende de eso: se compra un cable con el enchufe que calce y se suelda. Si fuera SH de 2 pines, el conector sería `SM02B-SRSS-TB(LF)(SN)` ([LCSC C160402](https://www.lcsc.com/product-detail/C160402.html)). Confirmar polaridad en la pantalla real antes de energizar |
+| Alimentación a la pantalla | **`SM02B-SRSS-TB(LF)(SN)`** (JST SH 1,0 mm, 2 pines, lateral, [LCSC C160402](https://www.lcsc.com/product-detail/C160402.html)) y un cable SH de 2 pines con enchufe en ambos extremos. Alternativa: 2 pads para soldar cables | **Decidido** el 24 nov tras confirmar 2 pines (cuerpo ≈ 4,3 mm sin salientes). Familia SH por confirmar con el plano de JST. Con un cable 1:1, el pin 2 de la PCB debe ser +5 V (y el pin 1 GND) para coincidir con `BAT+` de la pantalla, que queda a la derecha viendo el conector desde arriba (corregido el 24 nov) | El conector de batería de la pantalla es blanco, de 2 pines, con serigrafía `BAT+` en un pin. El teardown decía 1,25 mm, pero **medido en la pantalla real el paso es 1,0 mm** (24 nov): apunta a JST SH, no a GH. Medidas del conector con las dos salientes laterales: 8,3 mm de ancho, 4,5 mm de alto, 3,3 mm de fondo. El ancho parece grande para 2 pines: falta confirmar cuántos pines tiene y la familia. La PCB no depende de eso: se compra un cable con el enchufe que calce y se suelda. Si fuera SH de 2 pines, el conector sería `SM02B-SRSS-TB(LF)(SN)` ([LCSC C160402](https://www.lcsc.com/product-detail/C160402.html)). Confirmar polaridad en la pantalla real antes de energizar |
 | Buzzer | Activo de 5 V, SMD 9 × 9 mm: p. ej. S&S SMD-0955-05-27 ([JLCPCB C55014110](https://jlcpcb.com/partdetail/SS-/C55014110)) | Según el listado: 3–6 V, 2,7 kHz, 30 mA, **5,5 mm de alto**. Ocupa ≈ 80 mm² |
 | Interruptor del buzzer | NPN `MMBT2222A` + resistencia de base | Misma pieza que el módulo de poder |
 | Terminales | 6 pads M3 (huella `MountingHole_3.2mm_M3_Pad`) | Como en el módulo de poder |
@@ -89,7 +89,7 @@ Colocación sugerida:
 
 - **Pull-up de sensor a 3,3 V, nunca a 5 V.** Con la sonda desconectada, la entrada del ADS1115 sube hasta la referencia y solo tolera VDD + 0,3 V.
 - **Protección por canal:** resistencia en serie, condensador y diodos de fijación. Un cable de sensor puede tocar +12 V o +24 V.
-- **Buzzer:** `IO8` tiene pull-up a 3V3 en la pantalla (*por verificar*) y queda en alto al arrancar. Con lógica activa en alto suena en cada arranque; se invierte la lógica del transistor.
+- **Buzzer:** `IO8` tiene pull-up a 3V3 en la pantalla (*por verificar*) y queda en alto al arrancar. Con lógica activa en alto suena en cada arranque: **aceptado** por el usuario (24 nov), se mantiene el NPN activo en alto.
 - **TVS:** el `SMBJ24A` del módulo de poder **no sirve** para 32 V continuos (conduciría). Usar un `SMAJ33A` (clamp ≈ 53 V; ver la tabla de piezas). Los condensadores de entrada pasan a ≥ 63 V.
 - **Aislamiento (criterio propio, conservador):** ≥ 0,5 mm entre el cobre de VIN y cualquier otra red, ≥ 1,0 mm entre bordes de pads de tornillos vecinos, y ≥ 3 mm libres entre tuercas o terminales de ojo (M3, ≈ 7 mm de diámetro) en una rejilla de paso 10 mm. Referencia: IPC-2221 pide del orden de 0,6 mm para 31–50 V en cobre expuesto (*por verificar*).
 - **Reserva de espacio:** las tuercas M3 (5,5 mm entre caras) y el vidrio de la pantalla limitan el área y la altura de los componentes de la cara frontal.

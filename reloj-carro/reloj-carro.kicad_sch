@@ -11903,7 +11903,7 @@
 		(uuid "1566653c-5cb5-4303-bd9f-f951cf63f24b")
 	)
 	(label "+5V"
-		(at 246.38 241.3 180)
+		(at 246.38 243.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11924,7 +11924,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 246.38 243.84 180)
+		(at 246.38 241.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11933,7 +11933,7 @@
 		)
 		(uuid "3f82c905-cfde-40fb-b417-25e5245934b5")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 246.38 243.84 0)
+			(at 246.38 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
