@@ -2,3 +2,9 @@
 (rule "pads_paso_fino"
 	(constraint clearance (min 0.15mm))
 	(condition "A.Type == 'Pad' && B.Type == 'Pad'"))
+(rule "zona_aislamiento_entrada"
+	(constraint clearance (min 0.5mm))
+	(condition "A.Type == 'Zone' && (B.NetName == '/VIN_BORNE' || B.NetName == '/VIN_F' || B.NetName == '/VIN_D')"))
+(rule "zona_aislamiento_tornillos"
+	(constraint clearance (min 1mm))
+	(condition "A.Type == 'Zone' && B.Type == 'Pad' && B.Pad_Type == 'Through-hole' && (B.NetName == '/VIN_BORNE' || B.NetName == '/A1' || B.NetName == '/A2' || B.NetName == '/A3' || B.NetName == '/A4')"))
