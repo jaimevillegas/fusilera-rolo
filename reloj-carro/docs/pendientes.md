@@ -4,26 +4,30 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 
 ## En trabajo
 
+- [x] **P0a. Diámetro de 44 mm:** intencional (confirmado el 8 dic). Actualizados `concepto.md` y el generador.
+- [x] **P0b. Zona de la cara B en +3,3 V:** decisión del usuario (8 dic). La zona conserva el nombre `GND_B`; conviene renombrarla (p. ej. `3V3_B`). Ver P13 por sus efectos en la masa.
 - [x] **P1. Zonas de masa en las dos caras** (1 dic): `GND_F` y `GND_B`, separación 0,3 mm, alivios térmicos 0,3 / 0,5 mm. Reglas en `reloj-carro.kicad_dru`: las zonas quedan a ≥ 0,5 mm de las redes `VIN` y a ≥ 1 mm de los pads de los tornillos y de las `Rup` (`A1`…`A4`, entrada). Conexiones abiertas: 46 → 29.
-- [ ] **P1b. Unir los planos con vías de masa.** Quedan 11 conexiones abiertas de GND: trozos de las dos zonas sin unir entre sí y pads sueltos (`U3` pin 3, pad térmico de `U1` con `R2`, `C4`, `D3`).
-- [ ] **P1c. Cinco alivios térmicos con un solo radio** (error del DRC): `R5`, `C4`, `C13`, `U2` y `D3`, pad 2.
+- [ ] **P1b. Conexiones y vías sueltas** (8 dic, segunda revisión): quedan 2 abiertas, `D6` pad 1 (GND) y `D4` pad 2 (+3,3 V, isla sin unir: la fijación del canal 1 no actúa), y 3 vías colgantes: GND en (97,2; 114,0) y (95,2; 118,0), +3,3 V en (85,2; 101,0).
+- [ ] **P1c. Alivios térmicos con un solo radio:** quedan 2, `C13` y `U2` pad 2.
 - [ ] **P2. Conectar `C16` en el esquemático** (pin 1 a `VIN_D`, pin 2 a GND). En el PCB sus pads ya tienen red: actualizar el PCB desde el esquemático antes de conectarlo se las quitaría.
 - [ ] **P3. Clases de red.** Los patrones del proyecto vienen de la slave (`/VBB`, `+12V`, `Net-(U6-SW)`…) y no casan con las redes del reloj (`/VIN_BORNE`, `/VIN_F`, `/VIN_D`, `/SW`), por eso se rutean a 0,25 mm. Corregir los patrones antes de ensanchar.
-- [ ] **P4. Ensanchar y acortar `SW`** (hoy 0,25 mm y 31,6 mm en total): lo más corta y ancha posible (≥ 1 mm). Es la más importante por ruido.
-- [ ] **P5. Ensanchar la entrada:** `VIN_D` (0,25 mm, 56 mm en total) y `VIN_F` (0,25 mm) a ≥ 1 mm, como `VIN_BORNE`.
-- [ ] **P6. Ensanchar `+5V`** (0,25 mm) a ≥ 0,5 mm.
-- [ ] **P7. Aislamiento de la entrada:** 21 puntos con las redes `VIN` a menos de 0,5 mm de otras (los más cercanos a 0,2 mm, junto a `+5V`, `EN` y en `D1`).
-- [ ] **P8. Pad de `C5` sobre el borde** de la placa (error del DRC).
-- [ ] **P9. Separación entre `U3` y una pista de +3,3 V** (0,175 mm frente a 0,2 mm).
-- [ ] **P10. Tramo suelto en `BST`.**
+- [ ] **P4. Ensanchar y acortar `SW`** (8 dic: 0,25 mm y 36 mm en total, más larga que antes): lo más corta y ancha posible (≥ 1 mm). Es la más importante por ruido.
+- [ ] **P5. Ensanchar la entrada:** `VIN_D` (0,25 mm, 52 mm en total) y `VIN_F` (0,25 mm) a ≥ 1 mm, como `VIN_BORNE`.
+- [ ] **P6. Ensanchar `+5V`** (0,25 mm, 71 mm en total) a ≥ 0,5 mm.
+- [ ] **P7. Aislamiento de la entrada:** 24 puntos con las redes `VIN` a menos de 0,5 mm de otras (mínimo 0,2 mm).
+- [x] **P8. Pad de `C5` sobre el borde** de la placa: resuelto (8 dic).
+- [x] **P9. Separación entre `U3` y la pista de +3,3 V:** resuelto (8 dic).
+- [x] **P10. Tramo suelto en `BST`:** resuelto (8 dic).
 - [ ] **P11. `R9`, `TP2` y `TP3`** están en el esquemático y no en el PCB. Decidir si se quitan del esquemático o vuelven al PCB (`R9` es la vía alternativa para alimentar la pantalla en banco; `TP2` mide +5 V).
 - [ ] **P12. Nombres de los tornillos:** en el PCB `J1`/`J2` se llaman `+V`/`GND` y el DRC con paridad marca huellas faltantes y sobrantes.
+- [ ] **P13. Masas de la cara B sin plano.** `C16` pad 2, `D2` pad 2 (TVS), `C4` pad 2 (condensador del lazo del buck) y `U3` pad 3 solo tienen pistas de 0,25 mm, con la vía de GND a 2,0–5,7 mm. Opciones: un parche de zona GND con prioridad en la cara B bajo la potencia (el resto sigue en +3,3 V), o varias vías pegadas a cada pad y pistas anchas.
+- [ ] **P14. 21 vías dentro de pads SMD** (`U1.5`, `U2.5`, `C1.2`, `C2.2`, `C5.1`, `C8.2`, `C12`, `C13`, `C14.1`, `R1.1`, `R4.2`, `R5.2`, `D1.1`, `D2.1`, `D3.1`, `D4.1`, `D5.1`, `Q1.2`, `J7.3`). Con ensamblaje, el estaño se va por la vía salvo que se pidan rellenas y tapadas (cuesta más). Sacarlas del pad.
 
 ## Comprobaciones mecánicas
 
 - [ ] **M1.** La base de `C16` queda a ≈ 0,75 mm de una arandela de 7 mm en `J4` y `J5`: confirmar que la tuerca cabe si va en la cara B.
-- [ ] **M2.** El signo `+` de la serigrafía de `C16` cae sobre el pad de `J5`.
-- [ ] **M3.** Terminales de ojo de los tornillos sobre los planos de masa: la máscara no aísla de forma fiable bajo una arandela; mantener el cobre de GND separado de los pads de los otros tornillos.
+- [x] **M2.** Signo `+` de `C16` sobre el pad de `J5`: resuelto al mover los tornillos (8 dic).
+- [x] **M3.** Cobre de las zonas separado ≥ 1 mm de los pads de los tornillos que no son GND (reglas en `.kicad_dru`).
 
 ## Por verificar (eléctrico)
 

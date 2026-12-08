@@ -12,7 +12,7 @@ Huellas **provisionales** que hay que cambiar por las reales: buzzer (`Buzzer_Mu
 
 ## Alcance
 
-PCB circular de **≤ 40 mm de diámetro**, 2 capas, componentes a ambas caras, que va detrás de una pantalla redonda táctil de 1,28" (módulo ESP32-2424S012C, ESP32-C3-MINI-1U, GC9A01, 38,5 × 37 mm sin caja; 42 mm con vidrio táctil). La caja impresa en 3D **no se considera aquí**: solo importa la PCB.
+PCB circular de **44 mm de diámetro** (empezó con un máximo de 40 mm; ampliado por el usuario el 8 dic 2026), 2 capas, componentes a ambas caras, que va detrás de una pantalla redonda táctil de 1,28" (módulo ESP32-2424S012C, ESP32-C3-MINI-1U, GC9A01, 38,5 × 37 mm sin caja; 42 mm con vidrio táctil). La caja impresa en 3D **no se considera aquí**: solo importa la PCB.
 
 ## Decisiones tomadas
 
@@ -74,7 +74,7 @@ Con 10 kΩ en serie, una sonda tocando 32 V mete unos 3 mA. Si los diodos de fij
 
 Áreas de patio aproximadas, no medidas en huellas reales.
 
-- Círculo de 40 mm: 1257 mm²; con 0,5 mm de borde, 1195 mm². La zona de los 6 tornillos M3 (círculos de 7 mm) quita ≈ 231 mm² por cara. Quedan ≈ 964 mm² por cara y ≈ 1927 mm² entre las dos.
+- (Estimación hecha con 40 mm, antes de ampliar a 44 mm.) Círculo de 40 mm: 1257 mm²; con 0,5 mm de borde, 1195 mm². La zona de los 6 tornillos M3 (círculos de 7 mm) quita ≈ 231 mm² por cara. Quedan ≈ 964 mm² por cara y ≈ 1927 mm² entre las dos.
 - Componentes: ≈ 780 mm² sin las resistencias THT de cada canal. Con ellas: ≈ 950 mm² (axiales 1/4 W horizontales), ≈ 890 mm² (axiales 1/8 W) o ≈ 820 mm² (verticales, de pie).
 - Los mayores: buzzer ≈ 100 mm², electrolítico ≈ 56 mm², inductor ≈ 45 mm², los dos conectores SH ≈ 95 mm².
 - Con una ocupación del 50–60 % de las dos caras caben ≈ 960–1160 mm². **Cabe, pero justo.** Con resistencias axiales horizontales queda al límite; de pie sobra algo de margen.

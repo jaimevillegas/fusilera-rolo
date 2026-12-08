@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el proyecto `reloj-carro/`: PCB circular (40 mm) detrás de una pantalla redonda táctil de 1,28".
+"""Genera el proyecto `reloj-carro/`: PCB circular (44 mm) detrás de una pantalla redonda táctil de 1,28".
 
 Uso: generar_reloj_carro.py [directorio_salida]   (por defecto `reloj-carro/` en la raíz del repositorio)
 
@@ -11,7 +11,7 @@ una resistencia THT `Rup` a 3,3 V (para sondas tipo NTC), una resistencia en ser
 fijación. Un buzzer activo de 5 V se maneja con un NPN desde el pad `IO8` de la pantalla.
 
 Reutiliza el motor de `generar_modulo_poder.py` (cableado solo por etiquetas). El PCB (2 capas) trae el contorno
-circular de 40 mm, los 6 tornillos M3 en una rejilla de 2 x 3 corrida a un lado y el resto de huellas aparcadas
+circular de 44 mm, los 6 tornillos M3 en las posiciones que fijó el usuario y el resto de huellas aparcadas
 fuera del contorno, SIN pistas y SIN planos. Si el PCB ya existe no lo sobrescribe (usa --forzar).
 """
 import math
@@ -30,9 +30,9 @@ TORN = "MountingHole:MountingHole_3.2mm_M3_Pad"
 SH = "Connector_JST:JST_SH_SM0%dB-SRSS-TB_1x0%d-1MP_P1.00mm_Horizontal"
 
 # Centro del PCB y rejilla de tornillos (mm): columnas en x-12 y x-2, filas en y-10, y, y+10 (corrida a un lado)
-CX, CY, RADIO = 100.0, 100.0, 20.0
-TORNILLOS = {"J1": (CX - 2, CY - 10), "J2": (CX - 2, CY), "J6": (CX - 2, CY + 10),
-             "J3": (CX - 12, CY - 10), "J4": (CX - 12, CY), "J5": (CX - 12, CY + 10)}
+CX, CY, RADIO = 100.0, 100.0, 22.0
+TORNILLOS = {"J1": (CX - 17.5, CY - 5.2), "J2": (CX - 17.5, CY + 4.8), "J3": (CX, CY - 17.5),
+             "J4": (CX, CY - 5.67), "J5": (CX, CY + 6.17), "J6": (CX, CY + 18.0)}
 
 PARTES = [
     # entrada y protecciones
@@ -114,7 +114,7 @@ STOCK = [("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x04"
 
 
 def crear_pcb(outdir, forzar=False):
-    """PCB de 2 capas: contorno circular de 40 mm, 6 tornillos M3 en su rejilla y el resto de huellas aparcadas."""
+    """PCB de 2 capas: contorno circular de 44 mm, 6 tornillos M3 en su rejilla y el resto de huellas aparcadas."""
     import pcbnew
     import replicar_celdas_pcb as R
     out = f"{outdir}/{PROJ}.kicad_pcb"
