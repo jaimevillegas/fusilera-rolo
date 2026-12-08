@@ -16,6 +16,7 @@ fuera del contorno, SIN pistas y SIN planos. Si el PCB ya existe no lo sobrescri
 """
 import math
 import os
+import json
 import sys
 import uuid
 
@@ -172,15 +173,31 @@ def crear_pcb(outdir, forzar=False):
     print(f"{out}: {len(b.GetFootprints())} huellas, 2 capas, contorno circular de {2 * RADIO:.0f} mm, sin pistas ni planos")
 
 
+def clases_de_red(pro_path):
+    """Clases de red del reloj (el .kicad_pro se copia de la celda, cuyos patrones no casan con estas redes)."""
+    pro = json.load(open(pro_path))
+    red = pro["net_settings"]
+    clases = {c["name"]: c for c in red["classes"]}
+    clases["Conmutacion"]["track_width"] = 1.0
+    clases["Entrada_Logica"]["clearance"] = 0.5
+    red["netclass_patterns"] = [{"netclass": c, "pattern": p} for c, p in (
+        ("Entrada_Logica", "/VIN_BORNE"), ("Entrada_Logica", "/VIN_F"), ("Entrada_Logica", "/VIN_D"),
+        ("Conmutacion", "/SW"), ("Potencia_5V_3V3", "/+5V"), ("Potencia_5V_3V3", "+3.3V"))]
+    json.dump(pro, open(pro_path, "w"), indent=2, ensure_ascii=False)
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     outdir = args[0] if args else f"{g.REPO}/{PROJ}"
     # el motor de esquemático de generar_modulo_poder lee estas globales al ejecutarse
     M.PROJ, M.ROOT, M.PARTES, M.NC, M.FLAGS, M.STOCK = PROJ, ROOT, PARTES, NC, FLAGS, STOCK
     M.build(outdir)
+    clases_de_red(f"{outdir}/{PROJ}.kicad_pro")
     # el ADS1115 (MSOP-10, paso 0,5 mm) deja 0,15 mm entre pads, menos que los 0,2 mm de la clase por defecto;
     # JLCPCB admite 0,127 mm, así que se acepta 0,15 mm entre pads
-    open(f"{outdir}/{PROJ}.kicad_dru", "w").write(
-        '(version 1)\n(rule "pads_paso_fino"\n\t(constraint clearance (min 0.15mm))\n'
-        '\t(condition "A.Type == \'Pad\' && B.Type == \'Pad\'"))\n')
+    # no se sobrescribe un .kicad_dru existente: puede tener reglas añadidas a mano (zonas)
+    if "--forzar" in sys.argv or not os.path.exists(f"{outdir}/{PROJ}.kicad_dru"):
+        open(f"{outdir}/{PROJ}.kicad_dru", "w").write(
+            '(version 1)\n(rule "pads_paso_fino"\n\t(constraint clearance (min 0.15mm))\n'
+            '\t(condition "A.Type == \'Pad\' && B.Type == \'Pad\'"))\n')
     crear_pcb(outdir, "--forzar" in sys.argv)

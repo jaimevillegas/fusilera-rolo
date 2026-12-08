@@ -556,7 +556,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -564,7 +564,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.5,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -627,40 +627,28 @@
     "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "Potencia_12V",
-        "pattern": "/VBB"
-      },
-      {
-        "netclass": "Potencia_12V",
-        "pattern": "+12V"
+        "netclass": "Entrada_Logica",
+        "pattern": "/VIN_BORNE"
       },
       {
         "netclass": "Entrada_Logica",
-        "pattern": "Net-(D4-*"
+        "pattern": "/VIN_F"
+      },
+      {
+        "netclass": "Entrada_Logica",
+        "pattern": "/VIN_D"
       },
       {
         "netclass": "Conmutacion",
-        "pattern": "Net-(U6-SW)"
+        "pattern": "/SW"
       },
       {
         "netclass": "Potencia_5V_3V3",
-        "pattern": "Net-(D6-A)"
-      },
-      {
-        "netclass": "Potencia_5V_3V3",
-        "pattern": "/VIN_ESP32"
-      },
-      {
-        "netclass": "Potencia_5V_3V3",
-        "pattern": "/V3V3_OUT"
+        "pattern": "/+5V"
       },
       {
         "netclass": "Potencia_5V_3V3",
         "pattern": "+3.3V"
-      },
-      {
-        "netclass": "Potencia_5V_3V3",
-        "pattern": "+5V"
       }
     ]
   },

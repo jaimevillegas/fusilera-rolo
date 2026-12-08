@@ -9,12 +9,12 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [x] **P1. Zonas de masa en las dos caras** (1 dic): `GND_F` y `GND_B`, separación 0,3 mm, alivios térmicos 0,3 / 0,5 mm. Reglas en `reloj-carro.kicad_dru`: las zonas quedan a ≥ 0,5 mm de las redes `VIN` y a ≥ 1 mm de los pads de los tornillos y de las `Rup` (`A1`…`A4`, entrada). Conexiones abiertas: 46 → 29.
 - [ ] **P1b. Conexiones y vías sueltas** (8 dic, segunda revisión): quedan 2 abiertas, `D6` pad 1 (GND) y `D4` pad 2 (+3,3 V, isla sin unir: la fijación del canal 1 no actúa), y 3 vías colgantes: GND en (97,2; 114,0) y (95,2; 118,0), +3,3 V en (85,2; 101,0).
 - [ ] **P1c. Alivios térmicos con un solo radio:** quedan 2, `C13` y `U2` pad 2.
-- [ ] **P2. Conectar `C16` en el esquemático** (pin 1 a `VIN_D`, pin 2 a GND). En el PCB sus pads ya tienen red: actualizar el PCB desde el esquemático antes de conectarlo se las quitaría.
-- [ ] **P3. Clases de red.** Los patrones del proyecto vienen de la slave (`/VBB`, `+12V`, `Net-(U6-SW)`…) y no casan con las redes del reloj (`/VIN_BORNE`, `/VIN_F`, `/VIN_D`, `/SW`), por eso se rutean a 0,25 mm. Corregir los patrones antes de ensanchar.
+- [x] **P2. `C16` conectado en el esquemático** (8 dic): pin 1 a `VIN_D`, pin 2 a GND. El DRC con paridad ya no marca conflicto de redes.
+- [x] **P3. Clases de red** (8 dic): `Entrada_Logica` (1 mm, separación 0,5) para `VIN_BORNE`, `VIN_F` y `VIN_D`; `Conmutacion` (1 mm, 0,25) para `SW`; `Potencia_5V_3V3` (0,5 mm) para `+5V` y `+3.3V`. El generador las aplica y ya no sobrescribe un `.kicad_dru` existente.
 - [ ] **P4. Ensanchar y acortar `SW`** (8 dic: 0,25 mm y 36 mm en total, más larga que antes): lo más corta y ancha posible (≥ 1 mm). Es la más importante por ruido.
 - [ ] **P5. Ensanchar la entrada:** `VIN_D` (0,25 mm, 52 mm en total) y `VIN_F` (0,25 mm) a ≥ 1 mm, como `VIN_BORNE`.
 - [ ] **P6. Ensanchar `+5V`** (0,25 mm, 71 mm en total) a ≥ 0,5 mm.
-- [ ] **P7. Aislamiento de la entrada:** 24 puntos con las redes `VIN` a menos de 0,5 mm de otras (mínimo 0,2 mm).
+- [ ] **P7. Aislamiento de la entrada:** desde el 8 dic el DRC lo marca como error: 22 separaciones de `VIN` (< 0,5 mm) y 20 de `SW` (< 0,25 mm). Se corrigen al rerutear (P4, P5); cerca de `U1` habrá que estrechar la pista de 1 mm.
 - [x] **P8. Pad de `C5` sobre el borde** de la placa: resuelto (8 dic).
 - [x] **P9. Separación entre `U3` y la pista de +3,3 V:** resuelto (8 dic).
 - [x] **P10. Tramo suelto en `BST`:** resuelto (8 dic).
