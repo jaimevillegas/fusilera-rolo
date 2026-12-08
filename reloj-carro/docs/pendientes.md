@@ -20,7 +20,7 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [x] **P10. Tramo suelto en `BST`:** resuelto (8 dic).
 - [ ] **P11. `R9`, `TP2` y `TP3`** están en el esquemático y no en el PCB. Decidir si se quitan del esquemático o vuelven al PCB (`R9` es la vía alternativa para alimentar la pantalla en banco; `TP2` mide +5 V).
 - [ ] **P12. Nombres de los tornillos:** en el PCB `J1`/`J2` se llaman `+V`/`GND` y el DRC con paridad marca huellas faltantes y sobrantes.
-- [ ] **P13. Masas de la cara B sin plano.** `C16` pad 2, `D2` pad 2 (TVS), `C4` pad 2 (condensador del lazo del buck) y `U3` pad 3 solo tienen pistas de 0,25 mm, con la vía de GND a 2,0–5,7 mm. Opciones: un parche de zona GND con prioridad en la cara B bajo la potencia (el resto sigue en +3,3 V), o varias vías pegadas a cada pad y pistas anchas.
+- [ ] **P13. Masas de la cara B** (8 dic, parche aplicado): zonas `GND_B_potencia` y `GND_B_C16` en B.Cu, prioridad 1 y conexión sólida; el resto de la cara sigue en +3,3 V. Cubren `D2`, `C4`, `R2`, `R5` y `C16`. Falta: más vías junto a `C4` (hoy una, compartida con `R5`) y a `C16` (una); las pistas de la cara B parten el parche en trozos; `U3` pad 3 sigue solo con pista y la vía a 5,7 mm.
 - [ ] **P14. 21 vías dentro de pads SMD** (`U1.5`, `U2.5`, `C1.2`, `C2.2`, `C5.1`, `C8.2`, `C12`, `C13`, `C14.1`, `R1.1`, `R4.2`, `R5.2`, `D1.1`, `D2.1`, `D3.1`, `D4.1`, `D5.1`, `Q1.2`, `J7.3`). Con ensamblaje, el estaño se va por la vía salvo que se pidan rellenas y tapadas (cuesta más). Sacarlas del pad.
 
 ## Comprobaciones mecánicas
