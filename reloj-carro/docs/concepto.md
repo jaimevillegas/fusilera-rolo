@@ -8,7 +8,7 @@ Generado con `herramientas/generar_reloj_carro.py` (reutiliza el motor de `gener
 
 Verificación: DRC con paridad, 0 violaciones y 0 errores de huellas (105 pads sin conectar, normal sin ruteo). ERC: solo 2 avisos `lib_symbol_mismatch` (`MMBT2222A` y `ADS1115IDGS`, mismos del módulo de poder). Redes revisadas en el netlist.
 
-Huellas **provisionales** que hay que cambiar por las reales: buzzer (`Buzzer_Murata_PKMCS0909E`, solo 9 × 9 mm de referencia) e inductor (`L_Changjiang_FNR5040S`). Si se vuelve a generar con `--forzar`, el PCB colocado a mano se pierde.
+Huellas **provisionales** que hay que cambiar por las reales: inductor (`L_Changjiang_FNR5040S`). Si se vuelve a generar con `--forzar`, el PCB colocado a mano se pierde.
 
 ## Alcance
 
@@ -24,7 +24,7 @@ PCB circular de **44 mm de diámetro** (empezó con un máximo de 40 mm; ampliad
 | Terminales | 6 tornillos M3 con contacto directo con los pads: GND, +12 V (VIN) y A1–A4. Rejilla de 2 × 3, paso ≈ 10 mm |
 | Analógico | ADS1115 (16 bits, 4 canales, I2C), alimentado a 3,3 V. Las dos líneas I2C usarían TX/RX del conector (GPIO20/21, *por verificar*) |
 | Canales | 1 resistencia THT por canal. Por ahora se trabaja como sondas de temperatura (NTC): pull-up THT a 3,3 V y la sonda a GND. Se confirma con el cliente |
-| Buzzer | Buzzer activo (suena con tensión), comandado por `IO8` de la pantalla con un transistor |
+| Buzzer | Piezo pasivo directo desde `IO8` de la pantalla, sin transistor; suena con PWM de ≈ 4 kHz (decisión del cliente, 10 dic) |
 | Enlace con la pantalla | JST-SH 1,0 mm de 4 pines (GND, 3.3V, TX, RX; paso *por verificar*) más un cable soldado al pad `IO8` |
 | Carpeta | `reloj-carro/` |
 
@@ -37,10 +37,10 @@ A1..A4 ─ Rs ─┬─► ADS1115 (I2C) ─► TX/RX del conector (como SDA/SCL
 sensor──┘ Rup THT a 3V3
 +12V ─► fusible ─► diodo/TVS ─► LM5164 ─► 5 V ─► conector de batería de la pantalla
                                     └─► LDO ─► 3V3 (ADS1115, pull-ups de I2C y de sensores)
-IO8 (pad de la pantalla) ─► transistor ─► buzzer (de 5 V)
+IO8 (pad de la pantalla) ─► piezo Murata (PWM) ─► GND
 ```
 
-- El 3,3 V propio solo alimenta al ADC y los pull-ups de I2C y de las sondas (unos pocos mA), así que un LDO pequeño no se calienta. El buzzer y su transistor **no** cuelgan de este riel: el buzzer va a +5 V y la base del transistor la maneja `IO8` (lógica de 3,3 V de la pantalla).
+- El 3,3 V propio solo alimenta al ADC y los pull-ups de I2C y de las sondas (unos pocos mA), así que un LDO pequeño no se calienta. El buzzer tampoco cuelga de este riel: lo alimenta directamente el pin `IO8` de la pantalla.
 - El pin `3.3V` del conector de 4 pines queda con un **puente de 0 Ω sin montar** para decidir en el banco si se conecta o no.
 
 ## Piezas propuestas (24 nov)
@@ -59,8 +59,8 @@ IO8 (pad de la pantalla) ─► transistor ─► buzzer (de 5 V)
 | ADC | `ADS1115IDGSR` (VSSOP-10, 3 × 3 mm) | Confirmado en TI: alimentación 2–5,5 V, entradas −0,3 V a VDD + 0,3 V. Código de LCSC sin confirmar |
 | Enlace a la pantalla | `BM04B-SRSS-TB`, JST SH 1,0 mm, 4 pines, **vertical** (huella `JST_SH_BM04B-SRSS-TB`) | Cambiado el 8 dic (antes lateral `SM04B`). El paso de 1,0 mm viene de fichas de la pantalla: confirmar midiendo |
 | Alimentación a la pantalla | **PicoBlade / MX1.25 vertical de 2 pines, paso 1,25 mm** (Molex `53398-0271`) y cable MX1.25 con enchufe en ambos extremos | Corregido el 8 dic: antes se eligió por error un SH de 1,0 mm. Las fichas de la pantalla dan 1,25 mm para la batería y las medidas del usuario (8,3 mm de ancho) coinciden. Con cable directo, pin 1 = GND y pin 2 = +5 V |
-| Buzzer | Activo de 5 V, SMD 9 × 9 mm: p. ej. S&S SMD-0955-05-27 ([JLCPCB C55014110](https://jlcpcb.com/partdetail/SS-/C55014110)) | Según el listado: 3–6 V, 2,7 kHz, 30 mA, **5,5 mm de alto**. Ocupa ≈ 80 mm² |
-| Interruptor del buzzer | NPN `MMBT2222A` + resistencia de base | Misma pieza que el módulo de poder |
+| Buzzer | **Murata `PKLCS1212E4001-R1`** ([LCSC C113159](https://www.lcsc.com/product-detail/C113159.html)): piezo pasivo SMD de 12 × 12 × 3 mm, 4 kHz, huella `Buzzer_Murata_PKLCS1212E` de KiCad | Sin oscilador interno: el firmware lo hace sonar con PWM (`ledcWriteTone`). Consumo estimado < 1 mA (carga capacitiva de ≈ 19,5 nF). Patrón de pads de la huella por verificar con la hoja de Murata |
+| Interruptor del buzzer | Eliminado el 10 dic (`Q1`, `R7`, `R8`): el piezo va directo al pin |
 | Terminales | 6 pads M3 (huella `MountingHole_3.2mm_M3_Pad`) | Como en el módulo de poder |
 | Por canal | Resistencia THT `Rup` + serie `Rs` ≈ 10 kΩ 0805 + condensador de 100 nF 0805 + protección | Ver el punto de la protección abajo |
 
@@ -83,13 +83,13 @@ Colocación sugerida:
 - Rejilla de tornillos **corrida hacia un lado**, no centrada, para dejar al otro lado una zona libre de ≈ 18 mm de ancho para el poder. Con la rejilla centrada quedan dos franjas de 11 mm, demasiado angostas para el LM5164 y su inductor.
 - VIN y GND en la columna interior (junto al poder); A1–A4 en la exterior y la fila restante.
 - ADC y resistencias de canal en el lado de los tornillos, lejos del inductor (≥ 15 mm).
-- Cara trasera (hacia la tapa): piezas altas (buzzer 5,5 mm, electrolítico, inductor, `Rup` de pie). Cara frontal (hacia la pantalla): piezas bajas y los dos conectores SH.
+- Cara trasera (hacia la tapa): piezas altas (electrolítico, inductor, `Rup` de pie). Cara frontal (hacia la pantalla): piezas bajas y los dos conectores SH.
 
 ## Cuidados de diseño
 
 - **Pull-up de sensor a 3,3 V, nunca a 5 V.** Con la sonda desconectada, la entrada del ADS1115 sube hasta la referencia y solo tolera VDD + 0,3 V.
 - **Protección por canal:** resistencia en serie, condensador y diodos de fijación. Un cable de sensor puede tocar +12 V o +24 V.
-- **Buzzer:** `IO8` tiene pull-up a 3V3 en la pantalla (*por verificar*) y queda en alto al arrancar. Con lógica activa en alto suena en cada arranque: **aceptado** por el usuario (24 nov), se mantiene el NPN activo en alto.
+- **Buzzer:** piezo pasivo directo desde `IO8` (10 dic). El cliente probó un buzzer directo en `IO8` y la pantalla arranca bien. Como el piezo no suena con tensión continua, ya no pita al encender.
 - **TVS:** el `SMBJ24A` del módulo de poder **no sirve** para 32 V continuos (conduciría). Usar un `SMAJ33A` (clamp ≈ 53 V; ver la tabla de piezas). Los condensadores de entrada pasan a ≥ 63 V.
 - **Aislamiento (criterio propio, conservador):** ≥ 0,5 mm entre el cobre de VIN y cualquier otra red, ≥ 1,0 mm entre bordes de pads de tornillos vecinos, y ≥ 3 mm libres entre tuercas o terminales de ojo (M3, ≈ 7 mm de diámetro) en una rejilla de paso 10 mm. Referencia: IPC-2221 pide del orden de 0,6 mm para 31–50 V en cobre expuesto (*por verificar*).
 - **Reserva de espacio:** las tuercas M3 (5,5 mm entre caras) y el vidrio de la pantalla limitan el área y la altura de los componentes de la cara frontal.

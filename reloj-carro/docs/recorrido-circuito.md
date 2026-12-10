@@ -157,22 +157,23 @@ La entrada del ADS1115 solo tolera de GND − 0,3 V a VDD + 0,3 V, por eso el pu
 
 ## Bloque 6: buzzer
 
-Un buzzer **activo** (con oscilador interno) de 5 V, comandado por el pad `IO8` de la pantalla.
+**Cambio del 10 dic (decisión del cliente):** se quita el transistor y el buzzer va directo al pin. El cliente probó un buzzer directo en `IO8` y la pantalla arranca bien.
+
+```
+IO8 (TP1) ──[BZ1 piezo]── GND
+```
 
 | Pieza | Conexión | Función |
 |---|---|---|
-| `BZ1` buzzer activo 9 × 9 mm | +5 V y `BZ_N` | Suena a 2,7 kHz cuando tiene tensión (listado: 3–6 V, 30 mA, 5,5 mm de alto) |
-| `Q1` MMBT2222A | emisor a GND, colector a `BZ_N`, base a `BZ_B` | Interruptor del lado de masa |
-| `R7` 1 kΩ | `IO8` → `BZ_B` | Limita la corriente de base: (3,3 − 0,7)/1 kΩ ≈ 2,6 mA |
-| `R8` 100 kΩ | `BZ_B` → GND | Mantiene apagado a `Q1` si `IO8` queda flotando |
+| `BZ1` Murata `PKLCS1212E4001-R1` | `IO8` y GND | Piezo **pasivo** SMD de 12 × 12 × 3 mm, resonancia 4 kHz. Suena solo con una señal alterna: el firmware genera un PWM de ≈ 4 kHz (`ledcWriteTone(pin, 4000)`) |
 | `TP1` | `IO8` | Pad donde se suelda el cable desde la pantalla |
 
-**Funcionamiento:** con `IO8` en alto, `Q1` conduce y el buzzer queda entre +5 V y GND (≈ 4,7 V por la saturación de `Q1`, dentro de 3–6 V). La corriente de ≈ 30 mA se toma del riel de 5 V del buck.
+Se eliminaron `Q1` (MMBT2222A), `R7` (1 kΩ) y `R8` (100 kΩ), y el cobre de las redes `BZ_B` y `BZ_N`.
 
 ### Hallazgos
 
-30. **Sin diodo de rueda libre**, porque el buzzer activo es un oscilador electrónico, no una bobina. Si se cambiara por uno pasivo o magnético haría falta un diodo en paralelo.
-31. **Base sobreexcitada:** se necesitan ≈ 0,3 mA y hay 2,6 mA. Es inocuo; solo carga más a `IO8` (ver el hallazgo 20, ya aceptado).
-32. **Pitido al arrancar aceptado** (24 nov): `IO8` está en alto o flotando hasta que el firmware lo controle.
-33. **La huella del buzzer es provisional** (`Buzzer_Murata_PKMCS0909E`), y el listado de la pieza S&S SMD-0955-05-27 (JLCPCB C55014110) no coincide necesariamente con ella: revisar el plano. Con 5,5 mm de alto va en la cara trasera.
-34. **Acústica:** detrás de la pantalla y dentro de la caja el sonido saldrá amortiguado. Es asunto de la caja (el usuario la diseña después), pero conviene recordarlo: una abertura frente al buzzer.
+30. **Consumo muy bajo:** es una carga capacitiva (≈ 19,5 nF según listados), del orden de 0,5 mA con 3,3 V a 4 kHz (estimación). El pin trabaja holgado. Un buzzer activo de 3 V habría consumido ≈ 30 mA desde el pin.
+31. **Sin pitido al arrancar:** con `IO8` en alto fijo, un piezo pasivo no suena.
+32. **Volumen:** ≈ 75–84 dB a 10 cm según listados (a 1,5 V de pico); con 3,3 V debería sonar algo más. Por verificar en la caja.
+33. **Huella:** `Buzzer_Murata_PKLCS1212E` de la biblioteca de KiCad (pads de 1,2 × 4,0 mm a ±5,6 mm). Por verificar con el patrón recomendado de la hoja de Murata, que no se pudo leer.
+34. **Acústica:** detrás de la pantalla y dentro de la caja sonará amortiguado; dejar una abertura frente al buzzer.

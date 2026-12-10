@@ -10950,66 +10950,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:Buzzer")
-		(at 25.4 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "040a457c-33d8-57a8-9420-c7428c58ea0b")
-		(property "Reference" "BZ1"
-			(at 29.21 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "activo 5V 9x9"
-			(at 29.21 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Buzzer_Beeper:Buzzer_Murata_PKMCS0909E"
-			(at 29.21 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 29.21 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "faa246df-37a4-453a-9d4c-016b4588af2e")
-		)
-		(pin "2"
-			(uuid "58ebfce8-05d3-4b2e-91f3-d66abb475bed")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "BZ1")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(wire
 		(pts
 			(xy 22.86 238.76) (xy 20.32 238.76)
@@ -11020,16 +10960,6 @@
 		)
 		(uuid "337e61c7-a38c-4c06-a0a9-0f796ebec27d")
 	)
-	(label "+5V"
-		(at 20.32 238.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1fcc9d7a-a786-4916-a270-0de5c0a556f0")
-	)
 	(wire
 		(pts
 			(xy 22.86 243.84) (xy 20.32 243.84)
@@ -11039,473 +10969,6 @@
 			(type default)
 		)
 		(uuid "119ecffc-3b35-4d15-954e-ef8c10106f9c")
-	)
-	(label "BZ_N"
-		(at 20.32 243.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7c4eb75d-b682-44b2-b155-1e423f24a4e6")
-	)
-	(symbol
-		(lib_id "Transistor_BJT:MMBT2222A")
-		(at 63.5 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79461fe1-5f95-5a64-914a-210092877982")
-		(property "Reference" "Q1"
-			(at 67.31 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MMBT2222A"
-			(at 67.31 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 67.31 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 67.31 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6c00fe07-cb4c-4e6c-8823-dd62c923b31c")
-		)
-		(pin "2"
-			(uuid "5f8cf489-f67a-440f-9682-649eb1430f25")
-		)
-		(pin "3"
-			(uuid "635b50fa-5df6-4e5e-9dcc-1bd0147a9d41")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 58.42 241.3) (xy 55.88 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b365ee8-308a-4cac-a704-013577f5744b")
-	)
-	(label "BZ_B"
-		(at 55.88 241.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7874792e-b432-44ea-8bb9-7c3ab702505f")
-	)
-	(wire
-		(pts
-			(xy 66.04 246.38) (xy 66.04 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ede207b3-8665-4a74-9f54-859c4a5e3bad")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 66.04 248.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4fb4a374-30b5-4621-a654-97d57fbe054b")
-		(property "Reference" "#PWR0415"
-			(at 66.04 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 66.04 252.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 66.04 248.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 248.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 248.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "be258604-f7a4-437d-9a50-ef488efc0fec")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "#PWR0415")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 66.04 236.22) (xy 66.04 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a7ee750-8b63-493c-bd19-f54c89d45325")
-	)
-	(label "BZ_N"
-		(at 66.04 233.68 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c6d7361f-21a4-4af4-aee2-103c84da0717")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 101.6 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dd96b32e-6016-51b2-8144-c7cbe91d4dd8")
-		(property "Reference" "R7"
-			(at 105.41 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 105.41 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 105.41 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 105.41 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "846e3912-f2b4-4f4d-9ee0-54851d842faa")
-		)
-		(pin "2"
-			(uuid "2bee527b-c0d4-4cb6-932d-d34610e2c4cb")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 101.6 237.49) (xy 101.6 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7b66bd2-e7de-487b-8ef9-a40d3c3af2da")
-	)
-	(label "IO8"
-		(at 101.6 234.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19a11703-5d89-4dd5-bde6-07292783a32b")
-	)
-	(wire
-		(pts
-			(xy 101.6 245.11) (xy 101.6 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fb261cf-4a37-40fc-8b5f-2c8cdad02103")
-	)
-	(label "BZ_B"
-		(at 101.6 247.65 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2b4f87d8-3411-4d58-b237-5c448289beb6")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 139.7 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1a5b8e16-c947-5f59-bc5d-4b8ab771c124")
-		(property "Reference" "R8"
-			(at 143.51 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 143.51 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 143.51 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 143.51 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "993bc3ba-c924-4e98-a9a3-05f568d03efa")
-		)
-		(pin "2"
-			(uuid "4b071a94-b201-4bb0-ad29-70ca2d951516")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 139.7 237.49) (xy 139.7 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c95e08fc-e608-4da8-9fd3-30377bea44fd")
-	)
-	(label "BZ_B"
-		(at 139.7 234.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3f745f3-51a3-41aa-bde8-4f1529e54df7")
-	)
-	(wire
-		(pts
-			(xy 139.7 245.11) (xy 139.7 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b1a7cc0-e082-4c69-af6c-b1cef305d413")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 139.7 247.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e7ec7fa5-cdd8-4f9b-9bea-017ed8020f8f")
-		(property "Reference" "#PWR0416"
-			(at 139.7 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 251.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d74a245e-815e-42ba-b4ce-87710389ce57")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "#PWR0416")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -16366,6 +15829,98 @@
 					(unit 1)
 				)
 			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Buzzer")
+		(at 25.4 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "040a457c-33d8-57a8-9420-c7428c58ea0b")
+		(property "Reference" "BZ1"
+			(at 29.21 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PKLCS1212E4001-R1"
+			(at 29.21 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Buzzer_Beeper:Buzzer_Murata_PKLCS1212E"
+			(at 29.21 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 29.21 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "20f40805-b6f3-4b8b-bc2f-2dbff82aade1")
+		)
+		(pin "2"
+			(uuid "f428d80e-7e90-4733-8a52-24237f7319cc")
+		)
+		(instances
+			(project "reloj-carro"
+				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
+					(reference "BZ1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IO8"
+		(at 20.32 238.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6477a063-e694-49ab-8f81-83020257d359")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 20.32 243.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a889e06f-53e1-4357-9080-97405954a7e4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
 		)
 	)
 	(sheet_instances

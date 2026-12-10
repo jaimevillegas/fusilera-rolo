@@ -24,6 +24,7 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [ ] **P14. 21 vías dentro de pads SMD** (`U1.5`, `U2.5`, `C1.2`, `C2.2`, `C5.1`, `C8.2`, `C12`, `C13`, `C14.1`, `R1.1`, `R4.2`, `R5.2`, `D1.1`, `D2.1`, `D3.1`, `D4.1`, `D5.1`, `Q1.2`, `J7.3`). Con ensamblaje, el estaño se va por la vía salvo que se pidan rellenas y tapadas (cuesta más). Sacarlas del pad.
 - [ ] **P15. Colocación de `C4`.** Es el condensador del lazo rápido del buck y está en la cara contraria a `U1`, bajo `SW`. La hoja del LM5164 pide el cerámico de entrada lo más cerca posible de `VIN` y GND. Recolocarlo antes de ensanchar `SW` y la entrada.
 - [ ] **P16. Conectores de la pantalla verticales** (8 dic): cambiados en esquemático, PCB y generador. `J8` = `Molex_PicoBlade_53398-0271` (1,25 mm, antes era SH de 1,0 mm por error); `J7` = `JST_SH_BM04B-SRSS-TB` (1,0 mm). Redes sin cambios. Colocados por el usuario: `J8` en (111,75; 86,75), `J7` en (112,97; 112,47). Falta: rutear SCL y SDA de `J7` (hay una pista y una vía sueltas de SDA); **medir en la pantalla el paso de `J7`** (primer a último pin: 3,0 mm = 1,0 mm; 3,75 mm = 1,25 mm); comprobar con el multímetro si los cables son directos antes de conectar la pantalla. Cables: [MX1.25 2 pines](https://es.aliexpress.com/item/1005007277110532.html) y [SH1.0 4 pines](https://es.aliexpress.com/item/1005007277314092.html), opción de doble cabeza.
+- [ ] **P17. Buzzer directo** (10 dic): `BZ1` = Murata `PKLCS1212E4001-R1` (piezo pasivo, PWM de 4 kHz) entre `IO8` y GND; quitados `Q1`, `R7`, `R8` y el cobre de `BZ_B`/`BZ_N`. Falta: **colocar `BZ1`** (aparcado fuera del contorno en (136; 100), 12 × 12 mm frente a los 10,6 × 9,6 del anterior), unirlo a `TP1` (queda una pista suelta de `IO8`) y a GND; confirmar el patrón de pads con la hoja de Murata; avisar al cliente del cambio de firmware (PWM en lugar de nivel alto).
 
 ## Comprobaciones mecánicas
 
@@ -37,4 +38,4 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [ ] LM5164 dando 5 V con la entrada en ≈ 6,1 V; máximo del pin `EN` y tiempo mínimo de encendido a 32 V.
 - [ ] Arranque del motor medido en el carro.
 - [ ] Alimentación de la pantalla por su conector de batería (IP5306) en banco, y polaridad de `J8` con el multímetro.
-- [ ] Huellas provisionales: buzzer e inductor `L1`.
+- [ ] Huella provisional del inductor `L1`.

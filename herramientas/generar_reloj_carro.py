@@ -8,7 +8,7 @@ condensadores de entrada -> buck LM5164 de 5 V -> LDO AP2112K de 3,3 V. Los 5 V 
 pines hacia el conector de batería de la pantalla; un puente de 0 Ω (sin montar) lleva los 3,3 V al conector de
 enlace de 4 pines (GND, 3V3, TX, RX; TX/RX se usan como I2C). Un ADS1115 lee 4 entradas analógicas, cada una con
 una resistencia THT `Rup` a 3,3 V (para sondas tipo NTC), una resistencia en serie, un condensador y diodos de
-fijación. Un buzzer activo de 5 V se maneja con un NPN desde el pad `IO8` de la pantalla.
+fijación. Un piezo pasivo (Murata PKLCS1212E4001) va directo del pad `IO8` de la pantalla a GND y suena con PWM.
 
 Reutiliza el motor de `generar_modulo_poder.py` (cableado solo por etiquetas). El PCB (2 capas) trae el contorno
 circular de 44 mm, los 6 tornillos M3 en las posiciones que fijó el usuario y el resto de huellas aparcadas
@@ -70,11 +70,8 @@ PARTES = [
      {1: "+5V", 3: "+5V", 2: "GND", 5: "+3.3V"}),
     ("C9", "Device:C", "1uF", "Capacitor_SMD:C_0805_2012Metric", 190.5, 177.8, {1: "+5V", 2: "GND"}),
     ("C10", "Device:C", "1uF", "Capacitor_SMD:C_0805_2012Metric", 215.9, 177.8, {1: "+3.3V", 2: "GND"}),
-    # buzzer activo de 5 V manejado desde IO8 de la pantalla (huella provisional de 9 x 9 mm)
-    ("BZ1", "Device:Buzzer", "activo 5V 9x9", "Buzzer_Beeper:Buzzer_Murata_PKMCS0909E", 25.4, 241.3, {1: "+5V", 2: "BZ_N"}),
-    ("Q1", "Transistor_BJT:MMBT2222A", "MMBT2222A", SOT + ":SOT-23", 63.5, 241.3, {1: "BZ_B", 2: "GND", 3: "BZ_N"}),
-    ("R7", "Device:R", "1k", "Resistor_SMD:R_0805_2012Metric", 101.6, 241.3, {1: "IO8", 2: "BZ_B"}),
-    ("R8", "Device:R", "100k", "Resistor_SMD:R_0805_2012Metric", 139.7, 241.3, {1: "BZ_B", 2: "GND"}),
+    # piezo pasivo directo desde IO8 de la pantalla: suena con PWM de ~4 kHz (decisión del cliente, 10 dic 2026)
+    ("BZ1", "Device:Buzzer", "PKLCS1212E4001-R1", "Buzzer_Beeper:Buzzer_Murata_PKLCS1212E", 25.4, 241.3, {1: "IO8", 2: "GND"}),
     # enlace con la pantalla: 3V3 por un puente de 0 ohm sin montar (decidir en el banco), 5 V por el conector de batería
     ("R9", "Device:R", "0R (no montar)", "Resistor_SMD:R_0805_2012Metric", 177.8, 241.3, {1: "+3.3V", 2: "DISP_3V3"}),
     ("J7", "Connector_Generic:Conn_01x04", "Enlace_pantalla", CON_DATOS, 215.9, 241.3,
