@@ -28,7 +28,9 @@ PROJ = "reloj-carro"
 ROOT = str(uuid.uuid5(uuid.NAMESPACE_URL, "fusilera/" + PROJ))
 SOT = "Package_TO_SOT_SMD"
 TORN = "MountingHole:MountingHole_3.2mm_M3_Pad"
-SH = "Connector_JST:JST_SH_SM0%dB-SRSS-TB_1x0%d-1MP_P1.00mm_Horizontal"
+# conectores verticales hacia la pantalla: datos JST SH de 1,0 mm; batería PicoBlade / MX1.25 de 1,25 mm
+CON_DATOS = "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"
+CON_BATERIA = "Connector_Molex:Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical"
 
 # Centro del PCB y rejilla de tornillos (mm): columnas en x-12 y x-2, filas en y-10, y, y+10 (corrida a un lado)
 CX, CY, RADIO = 100.0, 100.0, 22.0
@@ -75,9 +77,9 @@ PARTES = [
     ("R8", "Device:R", "100k", "Resistor_SMD:R_0805_2012Metric", 139.7, 241.3, {1: "BZ_B", 2: "GND"}),
     # enlace con la pantalla: 3V3 por un puente de 0 ohm sin montar (decidir en el banco), 5 V por el conector de batería
     ("R9", "Device:R", "0R (no montar)", "Resistor_SMD:R_0805_2012Metric", 177.8, 241.3, {1: "+3.3V", 2: "DISP_3V3"}),
-    ("J7", "Connector_Generic:Conn_01x04", "Enlace_pantalla", SH % (4, 4), 215.9, 241.3,
+    ("J7", "Connector_Generic:Conn_01x04", "Enlace_pantalla", CON_DATOS, 215.9, 241.3,
      {1: "GND", 2: "DISP_3V3", 3: "I2C_SDA", 4: "I2C_SCL"}),
-    ("J8", "Connector_Generic:Conn_01x02", "Bateria_pantalla_5V", SH % (2, 2), 254.0, 241.3, {1: "GND", 2: "+5V"}),
+    ("J8", "Connector_Generic:Conn_01x02", "Bateria_pantalla_5V", CON_BATERIA, 254.0, 241.3, {1: "GND", 2: "+5V"}),
     ("TP1", "Connector:TestPoint", "IO8", "TestPoint:TestPoint_Pad_D1.5mm", 292.1, 241.3, {1: "IO8"}),
     ("TP2", "Connector:TestPoint", "+5V", "TestPoint:TestPoint_Pad_D1.5mm", 304.8, 241.3, {1: "+5V"}),
     ("TP3", "Connector:TestPoint", "+3V3", "TestPoint:TestPoint_Pad_D1.5mm", 317.5, 241.3, {1: "+3.3V"}),

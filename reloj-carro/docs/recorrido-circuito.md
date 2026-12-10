@@ -105,8 +105,8 @@ Tres enlaces entre la placa y la pantalla ESP32-2424S012C. Los dos conectores va
 
 | Enlace | Pieza | Conexión |
 |---|---|---|
-| Alimentación | `J8`, JST SH 2 pines (`SM02B-SRSS-TB`) | Pin 1 = GND, pin 2 = +5 V, al conector de batería de la pantalla (serigrafía `BAT+`, el positivo está a la derecha viendo el conector desde arriba) |
-| Datos y GND | `J7`, JST SH 4 pines (`SM04B-SRSS-TB`) | Pin 1 = GND, 2 = `DISP_3V3` (solo hacia `R9`), 3 = `I2C_SDA` (TX de la pantalla), 4 = `I2C_SCL` (RX de la pantalla) |
+| Alimentación | `J8`, PicoBlade / MX1.25 vertical de 2 pines, paso 1,25 mm (`53398-0271`) | Pin 1 = GND, pin 2 = +5 V, al conector de batería de la pantalla (serigrafía `BAT+`, el positivo está a la derecha viendo el conector desde arriba) |
+| Datos y GND | `J7`, JST SH vertical de 4 pines, paso 1,0 mm (`BM04B-SRSS-TB`; paso por confirmar en la pantalla) | Pin 1 = GND, 2 = `DISP_3V3` (solo hacia `R9`), 3 = `I2C_SDA` (TX de la pantalla), 4 = `I2C_SCL` (RX de la pantalla) |
 | Buzzer | `TP1`, pad de 1,5 mm (red `IO8`) | Se suelda un cable desde el pad `IO8` de la pantalla; sigue a `R7` y la base de `Q1` |
 
 - Los pines TX y RX de la pantalla se reutilizan como I2C hacia el ADS1115. No hace falta UART: la pantalla tiene USB nativo.
