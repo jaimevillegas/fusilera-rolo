@@ -18,14 +18,14 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [x] **P8. Pad de `C5` sobre el borde** de la placa: resuelto (8 dic).
 - [x] **P9. Separación entre `U3` y la pista de +3,3 V:** resuelto (8 dic).
 - [x] **P10. Tramo suelto en `BST`:** resuelto (8 dic).
-- [ ] **P11. `R9`, `TP2` y `TP3`** están en el esquemático y no en el PCB. Decidir si se quitan del esquemático o vuelven al PCB (`R9` es la vía alternativa para alimentar la pantalla en banco; `TP2` mide +5 V).
+- [ ] **P11. `TP2` y `TP3`** están en el esquemático y no en el PCB. Decidir si se quitan del esquemático o vuelven al PCB (`TP2` mide +5 V). `R9` se borró el 15 dic (paso 1 de la revisión): `J7` pin 2 queda sin conectar.
 - [ ] **P12. Nombres de los tornillos:** en el PCB `J1`/`J2` se llaman `+V`/`GND` y el DRC con paridad marca huellas faltantes y sobrantes.
 - [ ] **P13. Masas de la cara B** (8 dic): zonas `GND_B_potencia` y `GND_B_C16` en B.Cu con prioridad y conexión sólida; el resto de la cara sigue en +3,3 V. `C16` tiene ya 4 vías (3 nuevas junto a su pad 2). Falta: **`C4` no admite más vías donde está**, porque en la cara F, justo encima, están `U1` (pines 6 a 8, con `SW`) y `R3`; para mejorar su lazo hay que moverlo, idealmente a la cara de `U1` junto a `VIN` y GND (ver P15). Las pistas de B parten el parche; `U3` pad 3 sigue con pista y vía a 5,7 mm.
 - [ ] **P14. 19 vías dentro de pads SMD** (10 dic): `U1.5`, `U2.5`, `C1.2`, `C2.2`, `C5.1`, `C8.2`, `C12`, `C13`, `C14.1`, `R1.1`, `R4.2`, `R5.2`, `D1.1`, `D2.1`, `D3.1`, `D4.1`, `D5.1`. Con ensamblaje, el estaño se va por la vía salvo que se pidan rellenas y tapadas. Sacarlas del pad.
 - [ ] **P15. Colocación de `C4`.** Es el condensador del lazo rápido del buck y está en la cara contraria a `U1`, bajo `SW`. La hoja del LM5164 pide el cerámico de entrada lo más cerca posible de `VIN` y GND. Recolocarlo antes de ensanchar `SW` y la entrada.
 - [ ] **P16. Conectores de la pantalla verticales** (8 dic): cambiados en esquemático, PCB y generador. `J8` = `Molex_PicoBlade_53398-0271` (1,25 mm, antes era SH de 1,0 mm por error); `J7` = `JST_SH_BM04B-SRSS-TB` (1,0 mm). Redes sin cambios. Colocados por el usuario: `J8` en (111,75; 86,75), `J7` en (112,97; 112,47). Falta: rutear SCL y SDA de `J7` (hay una pista y una vía sueltas de SDA); **medir en la pantalla el paso de `J7`** (primer a último pin: 3,0 mm = 1,0 mm; 3,75 mm = 1,25 mm); comprobar con el multímetro si los cables son directos antes de conectar la pantalla. Cables: [MX1.25 2 pines](https://es.aliexpress.com/item/1005007277110532.html) y [SH1.0 4 pines](https://es.aliexpress.com/item/1005007277314092.html), opción de doble cabeza.
 - [ ] **P17. Buzzer directo** (10 dic): `BZ1` = Murata `PKLCS1212E4001-R1` (piezo pasivo, PWM de 4 kHz) entre `IO8` y GND; quitados `Q1`, `R7`, `R8`. Colocado por el usuario en (111,75; 101,5), cara F, y `TP1` movido a (120; 101). `IO8` bien conectado; **falta unir su GND** (ver P1b). Pendiente: confirmar el patrón de pads con la hoja de Murata y avisar al cliente del cambio de firmware.
-- [ ] **P18. `C10` y `C11` intercambiados** (10 dic): `C10` (1 µF, salida del LDO) está junto a `U3` (a 23,5 mm de `U2`), y `C11` (100 nF, desacople del ADS1115) junto a `U2` (a 29 mm de `U3`). Son de la misma red, así que basta intercambiar sus posiciones. El AP2112K pide su condensador de salida cerca.
+- [x] **P18. `C10` y `C11` intercambiados** (resuelto el 15 dic): como son de la misma red, se intercambiaron los valores en lugar de las posiciones. Ahora `C10` = 100 nF (junto a `U3`) y `C11` = 1 µF X7R 16 V (junto a `U2`), sin tocar el enrutado.
 - [ ] **P19. Lazo del buck largo** (10 dic): `SW` mide 36 mm a 0,25 mm; `L1` está a 13,7 mm del pin `SW` de `U1` y en la otra cara; `C8` (salida) a 15,8 mm de `L1`; `C2`/`C3` a 8–10 mm de `VIN`. Es la mayor fuente de ruido y de pérdidas. Acercar `L1`, `C8` y los condensadores de entrada a `U1` antes de ensanchar.
 - [ ] **P20. Pad térmico de `U1` sin vías** (10 dic): conectado por el plano de la cara F, pero sin vías a la otra cara. Con la carga real (≈ 0,5 W) basta; conviene poner 2–4 vías si cabe.
 - [ ] **P21. Zonas sin rellenar al guardar** (10 dic): el DRC da 39 avisos con las zonas guardadas y 51 tras rellenarlas. Pulsar `B` antes de guardar y antes de exportar gerbers; si no, el cobre exportado no corresponde al diseño.
@@ -43,4 +43,12 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [ ] LM5164 dando 5 V con la entrada en ≈ 6,1 V; máximo del pin `EN` y tiempo mínimo de encendido a 32 V.
 - [ ] Arranque del motor medido en el carro.
 - [ ] Alimentación de la pantalla por su conector de batería (IP5306) en banco, y polaridad de `J8` con el multímetro.
-- [ ] Huella provisional del inductor `L1`.
+- [ ] Patrón de pads del inductor `L1` (Sunlord `SWPA5040S220MT`, LCSC C68434, 22 µH, Isat 1,9 A) frente a la huella actual `L_Changjiang_FNR5040S`: no se pudo leer la hoja del fabricante.
+
+## Revisión profunda (15 dic)
+
+Informe unificado en [revision/INFORME.md](revision/INFORME.md). Decisiones del 15 dic: entradas A1–A4 flexibles; consumo permanente aceptado; sin load dump formal (se mantiene el `SMAJ33A`); sin `Rdn`, sin carga de 1 kΩ y sin resistencia en serie de `C16`; los 5 V irán al USB-C de la pantalla.
+
+**Paso 1 (esquemático/BOM, aplicado):** `C1` 22 µF 63 V (`EEE-FK1J220XP`, misma huella); `L1` Sunlord `SWPA5040S220MT`; `C10`/`C11` con los valores intercambiados; `C6` 1 nF X7R 50 V; `C9` y `C11` 1 µF X7R 16 V; `D3` `BZT52C3V9`; `R9` borrada y `J7` pin 2 sin conectar.
+
+**Pendiente de la revisión:** huella de `U1` (TI `DDA0008B`, con vías térmicas); sustituir `J8` por la salida de 5 V al USB-C (diodo ideal, TVS, 56 kΩ en CC en el cable); conexiones abiertas `R-01`…`R-04` (`C16`, `BZ1`, `C9`, `D4`); masa del tornillo `GND` por una pista de 0,25 mm; lazo del buck; pistas bajo las arandelas; cobre al borde, fiduciales y panelizado; rellenar zonas antes de guardar.

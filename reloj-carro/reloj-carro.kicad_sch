@@ -7921,7 +7921,7 @@
 				)
 			)
 		)
-		(property "Value" "47uF 63V"
+		(property "Value" "22uF 63V"
 			(at 219.71 55.88 0)
 			(effects
 				(font
@@ -9056,7 +9056,7 @@
 				)
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "1nF X7R 50V"
 			(at 130.81 119.38 0)
 			(effects
 				(font
@@ -9690,7 +9690,7 @@
 				)
 			)
 		)
-		(property "Value" "22uH 1.2A"
+		(property "Value" "22uH 1.9A"
 			(at 257.81 119.38 0)
 			(effects
 				(font
@@ -10568,7 +10568,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "1uF X7R 16V"
 			(at 194.31 182.88 0)
 			(effects
 				(font
@@ -10735,7 +10735,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "100nF"
 			(at 219.71 182.88 0)
 			(effects
 				(font
@@ -10971,173 +10971,6 @@
 		(uuid "119ecffc-3b35-4d15-954e-ef8c10106f9c")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 177.8 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7f069fe6-a1f0-519a-b5e1-25a6ad9973bd")
-		(property "Reference" "R9"
-			(at 181.61 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R (no montar)"
-			(at 181.61 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 181.61 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 181.61 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "812a59c0-26ed-4d2a-a8c3-9001a770ab13")
-		)
-		(pin "2"
-			(uuid "1747b384-457c-410a-9496-7e3217c45fcc")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 177.8 237.49) (xy 177.8 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cdbe5d8f-40be-49fc-8eb8-c53eedd12db1")
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 177.8 234.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bfaf7ebc-0ec4-4d3a-b619-bbea9dfcfb29")
-		(property "Reference" "#PWR0417"
-			(at 177.8 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 177.8 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 177.8 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "84b3cc3a-6afb-470d-ae72-c606e5da6bd7")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "#PWR0417")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 177.8 245.11) (xy 177.8 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e99cb80-360d-4613-9631-25fd98ed5bba")
-	)
-	(label "DISP_3V3"
-		(at 177.8 247.65 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "96b7e039-e95f-4bb2-927f-2f1a77a029df")
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
 		(at 215.9 241.3 0)
 		(unit 1)
@@ -11234,26 +11067,6 @@
 			(hide yes)
 		)
 		)
-	)
-	(wire
-		(pts
-			(xy 210.82 241.3) (xy 208.28 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb640453-4d66-4096-bc96-3fbe51e4ae57")
-	)
-	(label "DISP_3V3"
-		(at 208.28 241.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "56fcf904-71ec-4728-9e57-fe0d8b6a58b2")
 	)
 	(wire
 		(pts
@@ -12417,7 +12230,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "1uF X7R 16V"
 			(at 334.01 81.28 0)
 			(effects
 				(font
@@ -12651,7 +12464,7 @@
 				)
 			)
 		)
-		(property "Value" "zener 3.9V"
+		(property "Value" "BZT52C3V9"
 			(at 359.41 81.28 0)
 			(effects
 				(font
@@ -15929,4 +15742,8 @@
 		)
 	)
 	(embedded_fonts no)
+	(no_connect
+		(at 210.82 241.3)
+		(uuid "8509a08b-af4d-41ef-9f84-2be3c507400e")
+	)
 )

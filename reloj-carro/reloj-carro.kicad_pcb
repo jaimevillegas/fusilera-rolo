@@ -2004,7 +2004,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "1uF X7R 16V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2553,7 +2553,7 @@
 			(size 0.6 1.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/DISP_3V3")
+			(net "unconnected-(J7-Pin_2-Pad2)")
 			(uuid "b49b9172-e078-45de-83c0-cb441f5bbe4a")
 		)
 		(pad "3" smd roundrect
@@ -2915,7 +2915,7 @@
 				)
 			)
 		)
-		(property "Value" "47uF 63V"
+		(property "Value" "22uF 63V"
 			(at 0 4.35 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5885,7 +5885,7 @@
 				)
 			)
 		)
-		(property "Value" "zener 3.9V"
+		(property "Value" "BZT52C3V9"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6164,7 +6164,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "1uF X7R 16V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6729,7 +6729,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "100nF"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -8164,7 +8164,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22uH 1.2A"
+		(property "Value" "22uH 1.9A"
 			(at 0 -3.45 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10937,7 +10937,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1nF"
+		(property "Value" "1nF X7R 50V"
 			(at 0 -1.68 0)
 			(layer "B.Fab")
 			(hide yes)
