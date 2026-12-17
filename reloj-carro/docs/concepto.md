@@ -30,6 +30,8 @@ PCB circular de **44 mm de diámetro** (empezó con un máximo de 40 mm; ampliad
 
 **Confirmado:** la PCB lleva los dos caminos de alimentación a la pantalla: 5 V al conector de batería y un puente de 0 Ω sin montar hacia el pin `3.3V` del conector de 4 pines. La alimentación por batería se prueba en el banco con la pantalla real antes de fijar la PCB.
 
+> **Actualización (15–17 dic):** los 5 V ya no van al conector de batería de la pantalla sino a su USB-C, con un cable USB-A→USB-C cortado y crimpado al `J8`; el puente de 0 Ω (`R9`) se borró. Ver `recorrido-circuito.md` y `pendientes.md`.
+
 ## Arquitectura propuesta
 
 ```

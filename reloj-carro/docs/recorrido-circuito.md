@@ -55,7 +55,7 @@ Convierte `VIN_D` (≈ 8,5–31,5 V) en **+5 V** con `U1` (LM5164DDA, 100 V, 1 A
 
 El pin `PGOOD` (`U1` pin 6) queda sin conectar, igual que en el módulo.
 
-La red +5 V alimenta: `L1`, `C8`, `R4`, `C6`, la entrada del LDO (`U2`, `C9`), el pin 2 de `J8` (conector de batería de la pantalla), el buzzer `BZ1` y el punto de prueba `TP2`.
+La red +5 V alimenta: `L1`, `C8`, `R4`, `C6`, la entrada del LDO (`U2`, `C9`), el pin 2 de `J8` (salida de 5 V hacia el USB-C de la pantalla mediante un cable, no al conector de batería), el buzzer `BZ1` y el punto de prueba `TP2`.
 
 ### Hallazgos
 
@@ -64,7 +64,7 @@ La red +5 V alimenta: `L1`, `C8`, `R4`, `C6`, la entrada del LDO (`U2`, `C9`), e
 7. **El módulo de poder se verificó hasta 24 V; este diseño llega a 32 V.** Por verificar contra la hoja del LM5164: tensión máxima del pin `EN` (con 32 V en `VIN_D`, el divisor lo deja en ≈ 7,3 V) y tiempo mínimo de encendido (a 32 V el tiempo de encendido es ≈ 0,4 µs).
 8. **Inductor provisional.** `L_Changjiang_FNR5040S` es la huella del módulo (6,3 × 6,3 mm); para ganar espacio se puede buscar uno más pequeño con corriente de saturación ≥ 1,2 A.
 9. **Carga real baja.** La pantalla consume ≈ 100 mA a 5 V, muy por debajo del 1 A del buck. Comportamiento a carga ligera y eficiencia: por verificar con la hoja.
-10. **Por verificar en banco:** la pantalla, alimentada por su conector de batería, pasa por el IP5306 (cargador de Li-ion con boost). Que acepte 5 V ahí y no se apague con carga ligera está sin confirmar; ese es el motivo del puente `R9` (0 Ω, **no montar**) hacia el pin 3V3 de `J7`, que es la vía alternativa para probar en banco. Con `R9` montado se puentean dos reguladores sobre el mismo riel y el LDO (`U2`) se calentaría alimentando la pantalla (≈ 0,25 A a 5 → 3,3 V). Si el pin 3V3 de la pantalla es una salida o una entrada también está por confirmar.
+10. **Alimentación de la pantalla (decidido el 15 y 17 dic):** el conector de batería de la pantalla entra a un IP5306 (cargador de Li-ion con boost) y no se sabe si acepta 5 V ni si se apaga con carga ligera, así que los 5 V irán al USB-C de la pantalla con un cable USB-A→USB-C cortado y crimpado a un PicoBlade, y `J8` queda como salida de 5 V. `R9` (puente de 0 Ω hacia `J7`) se borró el 15 dic y `J7` pin 2 queda sin conectar. Por verificar en banco: que la pantalla arranque y no se apague con carga ligera.
 
 ---
 
@@ -105,7 +105,7 @@ Tres enlaces entre la placa y la pantalla ESP32-2424S012C. Los dos conectores va
 
 | Enlace | Pieza | Conexión |
 |---|---|---|
-| Alimentación | `J8`, PicoBlade / MX1.25 vertical de 2 pines, paso 1,25 mm (`53398-0271`) | Pin 1 = GND, pin 2 = +5 V, al conector de batería de la pantalla (serigrafía `BAT+`, el positivo está a la derecha viendo el conector desde arriba) |
+| Alimentación | `J8`, PicoBlade / MX1.25 vertical de 2 pines, paso 1,25 mm (`53398-0271`) | Pin 1 = GND, pin 2 = +5 V; salida de 5 V para un cable USB-A→USB-C cortado (lleva el pull-up de 56 kΩ en CC) con un PicoBlade en el extremo, que va al USB-C de la pantalla. **No** conectar al conector de batería de la pantalla (batería Li de 3,7 V con IP5306). Antes fue la salida al conector de batería (serigrafía `BAT+`, el positivo a la derecha viendo el conector desde arriba) |
 | Datos y GND | `J7`, JST SH vertical de 4 pines, paso 1,0 mm (`BM04B-SRSS-TB`; paso por confirmar en la pantalla) | Pin 1 = GND, 2 = `DISP_3V3` (solo hacia `R9`), 3 = `I2C_SDA` (TX de la pantalla), 4 = `I2C_SCL` (RX de la pantalla) |
 | Buzzer | `TP1`, pad de 1,5 mm (red `IO8`) | Se suelda un cable desde el pad `IO8` de la pantalla; sigue a `R7` y la base de `Q1` |
 

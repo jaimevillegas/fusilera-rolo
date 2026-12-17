@@ -4942,7 +4942,7 @@
 				)
 			)
 		)
-		(property "Value" "Bateria_pantalla_5V"
+		(property "Value" "Salida_5V_USB-C"
 			(at 0 4.199999 135)
 			(layer "F.Fab")
 			(hide yes)

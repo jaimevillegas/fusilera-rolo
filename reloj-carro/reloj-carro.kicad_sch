@@ -11127,7 +11127,7 @@
 				)
 			)
 		)
-		(property "Value" "Bateria_pantalla_5V"
+		(property "Value" "Salida_5V_USB-C"
 			(at 257.81 246.38 0)
 			(effects
 				(font
