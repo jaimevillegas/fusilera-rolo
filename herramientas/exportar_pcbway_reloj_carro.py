@@ -36,7 +36,8 @@ C = "C_0805_2012Metric"
 
 
 def _r(codigo, texto):
-    return ("Yageo", f"RC0805FR-07{codigo}L", f"Resistor {texto} 1% 1/8W", "0805", "por verificar")
+    ver = "listado (LCSC C84376)" if codigo == "10K" else "por verificar (misma serie que el de 10k)"
+    return ("Yageo", f"RC0805FR-07{codigo}L", f"Resistor {texto} 1% 1/8W", "0805", ver)
 
 
 PIEZAS = {
@@ -49,43 +50,46 @@ PIEZAS = {
     ("31.6k", R): _r("31K6", "31.6k"),
     ("390k", R): _r("390K", "390k"),
     ("100nF X7R 50V", C): ("Yageo", "CC0805KRX7R9BB104", "MLCC 100nF 50V X7R 10%", "0805",
-                           "por verificar (LCSC C49678, pieza básica de JLCPCB)"),
+                           "listado (LCSC C49678, pieza básica de JLCPCB)"),
     ("1uF X7R 16V", C): ("Samsung", "CL21B105KOFNNNE", "MLCC 1uF 16V X7R 10%", "0805", "listado"),
     ("1uF 100V X7R", C): ("Murata", "GRM21BR72A105KA01L", "MLCC 1uF 100V X7R 10%", "0805",
-                          "por verificar (la búsqueda no encontró un listado)"),
+                          "por verificar (sin listado; el Murata GRM21BC72A105KE01L, 1 uF 100 V 0805, "
+                          "figura como X7S, no X7R)"),
     ("2.2nF 50V X7R", C): ("Samsung", "CL21B222KBANNNC", "MLCC 2.2nF 50V X7R 10%", "0805", "listado"),
-    ("1nF X7R 50V", C): ("Samsung", "CL21B102KBANNNC", "MLCC 1nF 50V X7R 10%", "0805",
-                         "por verificar (la búsqueda no encontró un listado)"),
+    ("1nF X7R 50V", C): ("Samsung", "CL21B102KBANNNC", "MLCC 1nF 50V X7R 10%", "0805", "listado"),
     ("82pF C0G", C): ("Samsung", "CL21C820JBANNNC", "MLCC 82pF 50V C0G 5%", "0805",
-                      "por verificar (la búsqueda no encontró un listado; tensión sin confirmar)"),
+                      "por verificar (sin listado; tensión sin confirmar)"),
     ("22uF 16V X7R", "C_1206_3216Metric"): ("Murata", "GRM31CZ71C226ME15L", "MLCC 22uF 16V X7R 20%", "1206",
                                             "listado (ojo al DC-bias, D-24)"),
     ("2.2uF 100V X7R", "C_1210_3225Metric"): ("Murata", "GRM32ER72A225KA35L", "MLCC 2.2uF 100V X7R 10%", "1210",
                                               "listado (algunas fuentes lo marcan NRND)"),
     ("22uF 63V", "CP_Elec_6.3x7.7"): ("Panasonic", "EEE-FK1J220XP", "Alum. electrolytic 22uF 63V 105C",
-                                      "SMD 6.3x7.7", "por verificar (citada en la documentación)"),
+                                      "SMD 6.3x7.7", "listado (2000 h a 105 C)"),
     ("220uF 63V", "CP_Elec_12.5x13.5"): ("Panasonic", "EEE-FK1J221AQ", "Alum. electrolytic 220uF 63V 105C",
-                                         "SMD 12.5x13.5", "por verificar (citada en la documentación)"),
-    ("SS26", "D_SMA"): ("Vishay", "SS26SHE3-B-H", "Schottky 60V 2A", "SMA", "por verificar"),
+                                         "SMD 12.5x13.5", "listado (5000 h a 105 C)"),
+    ("B260A-13-F", "D_SMA"): ("Diodes Inc.", "B260A-13-F", "Schottky 60V 2A", "SMA (DO-214AC)",
+                               "listado; sustituye al SS26 de Vishay, que es SMB y no cabe en la huella D_SMA"),
     ("SMAJ33A", "D_SMA"): ("Littelfuse", "SMAJ33A", "TVS unidirectional 33V 400W", "SMA",
-                           "por verificar (sufijo de embalaje)"),
-    ("BZT52C3V9", "D_SOD-123"): ("Diodes Inc.", "BZT52C3V9-7-F", "Zener 3.9V 500mW", "SOD-123", "por verificar"),
+                           "listado (página de Littelfuse)"),
+    ("BZT52C3V9", "D_SOD-123"): ("Diodes Inc.", "BZT52C3V9-7-F", "Zener 3.9V 500mW", "SOD-123", "listado"),
     ("BAT54S", "SOT-23"): ("Nexperia", "BAT54S,215", "Dual Schottky in series 30V 200mA", "SOT-23", "listado"),
     ("2A lento 63V", "Fuse_1206_3216Metric"): ("Littelfuse", "0468002.NR", "Fuse 2A 63V time-lag 1206", "1206",
                                                "por verificar (I²t, ver pruebas-banco #2)"),
     ("22uH 1.9A", "L_Changjiang_FNR5040S"): ("Sunlord", "SWPA5040S220MT", "Power inductor 22uH Isat 1.6A",
                                              "5.0x5.0x4.0mm", "hoja"),
     ("Enlace_pantalla", "JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"):
-        ("JST", "BM04B-SRSS-TB", "Header SH 4 pos 1.00mm vertical SMD", "SMD", "por verificar"),
+        ("JST", "BM04B-SRSS-TB(LF)(SN)", "Header SH 4 pos 1.00mm vertical SMD", "SMD",
+                "listado (LCSC C160390; entrada superior, como la huella vertical)"),
     ("Salida_5V_USB-C", "Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical"):
-        ("Molex", "53398-0271", "PicoBlade header 2 pos 1.25mm vertical SMD", "SMD", "por verificar"),
+        ("Molex", "53398-0271", "PicoBlade header 2 pos 1.25mm vertical SMD", "SMD",
+                "listado (los distribuidores describen la orientación de forma distinta: cotejar el plano)"),
     ("PKLCS1212E4001-R1", "Buzzer_Murata_PKLCS1212E"): ("Murata", "PKLCS1212E4001-R1", "Piezo sounder 12x12x3mm",
                                                          "SMD 12x12", "hoja"),
     ("LM5164DDA", "LM5164DDA_DDA0008B"): ("Texas Instruments", "LM5164DDAR", "100V 1A buck converter", "HSOIC-8 EP",
-                                          "hoja"),
-    ("AP2112K-3.3", "SOT-23-5"): ("Diodes Inc.", "AP2112K-3.3TRG1", "LDO 3.3V 600mA", "SOT-23-5", "hoja"),
+                                          "listado (página de TI)"),
+    ("AP2112K-3.3", "SOT-23-5"): ("Diodes Inc.", "AP2112K-3.3TRG1", "LDO 3.3V 600mA", "SOT-23-5", "listado"),
     ("ADS1115IDGS", "MSOP-10_3x3mm_P0.5mm"): ("Texas Instruments", "ADS1115IDGSR", "16-bit 4-ch I2C ADC", "VSSOP-10",
-                                              "por verificar"),
+                                              "listado (JLCPCB C37593, pieza extendida)"),
 }
 
 
