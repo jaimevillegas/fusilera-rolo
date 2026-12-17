@@ -11,10 +11,10 @@ Hallazgos de la revisión del 1 dic 2026, para trabajarlos uno a uno. `[x]` = re
 - [ ] **P1c. Alivios térmicos con un solo radio:** quedan 2, `C13` y `U2` pad 2.
 - [x] **P2. `C16` conectado en el esquemático** (8 dic): pin 1 a `VIN_D`, pin 2 a GND. El DRC con paridad ya no marca conflicto de redes.
 - [x] **P3. Clases de red** (8 dic): `Entrada_Logica` (1 mm, separación 0,5) para `VIN_BORNE`, `VIN_F` y `VIN_D`; `Conmutacion` (1 mm, 0,25) para `SW`; `Potencia_5V_3V3` (0,5 mm) para `+5V` y `+3.3V`. El generador las aplica y ya no sobrescribe un `.kicad_dru` existente.
-- [ ] **P4. Ensanchar y acortar `SW`** (8 dic: 0,25 mm y 36 mm en total, más larga que antes): lo más corta y ancha posible (≥ 1 mm). Es la más importante por ruido.
-- [ ] **P5. Ensanchar la entrada:** `VIN_D` (0,25 mm, 52 mm en total) y `VIN_F` (0,25 mm) a ≥ 1 mm, como `VIN_BORNE`.
-- [ ] **P6. Ensanchar `+5V`** (0,25 mm, 71 mm en total) a ≥ 0,5 mm.
-- [ ] **P7. Aislamiento de la entrada:** desde el 8 dic el DRC lo marca como error: 22 separaciones de `VIN` (< 0,5 mm) y 20 de `SW` (< 0,25 mm). Se corrigen al rerutear (P4, P5); cerca de `U1` habrá que estrechar la pista de 1 mm.
+- [x] **P4. Ensanchar y acortar `SW`** (resuelto el 16 dic): `SW` mide 2,2 mm a 0,5 mm y sin vías (antes 36 mm a 0,25 mm); más ancha no cabe junto a los pines de `U1`. Ver P19.
+- [x] **P5. Ensanchar la entrada** (resuelto el 16 dic): `VIN_D` y `VIN_F` pasan de 0,25 mm a 1,0 mm (0,8 mm en tres tramos cortos) en casi todo el recorrido. Excepción: 7 mm de `VIN_D` en B entre `D1.1` y `D2.1` (0,3–0,5 mm), porque pasa entre los pads de `F1` y `D1` y no cabe más con 0,5 mm de separación sin mover alguno; y los 0,94 mm de la vía de `R1.1` a `D1.1` (0,25 mm, junto a `EN`). Ampliar eso exigiría mover `F1` o `D1`.
+- [x] **P6. Ensanchar `+5V`** (resuelto el 16 dic): ahora 0,5 mm.
+- [ ] **P7. Aislamiento de la entrada:** el 16 dic quedan 6 separaciones de `VIN` < 0,5 mm (antes 22) y ninguna de `SW`: `EN` contra la vía de `R1.1` y contra `D1.1` (0,26 mm) y contra el pad de `R1` (0,30 mm); `A1` contra el pad del tornillo `+V` (0,375 mm, ver P22); pad 2 de `F1` contra GND en B (pista, otra pista y vía, 0,35–0,375 mm).
 - [x] **P8. Pad de `C5` sobre el borde** de la placa: resuelto (8 dic).
 - [x] **P9. Separación entre `U3` y la pista de +3,3 V:** resuelto (8 dic).
 - [x] **P10. Tramo suelto en `BST`:** resuelto (8 dic).
