@@ -8,3 +8,7 @@
 (rule "zona_aislamiento_tornillos"
 	(constraint clearance (min 1mm))
 	(condition "A.Type == 'Zone' && B.Type == 'Pad' && B.Pad_Type == 'Through-hole' && (B.NetName == '/VIN_BORNE' || B.NetName == '/A1' || B.NetName == '/A2' || B.NetName == '/A3' || B.NetName == '/A4')"))
+(rule "ancho_minimo_potencia"
+	(severity warning)
+	(constraint track_width (min 0.5mm))
+	(condition "A.Type == 'Track' && (A.NetName == '/VIN_BORNE' || A.NetName == '/VIN_F' || A.NetName == '/VIN_D' || A.NetName == '/SW')"))
