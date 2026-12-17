@@ -10735,7 +10735,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF X7R 50V"
 			(at 219.71 182.88 0)
 			(effects
 				(font
@@ -11296,172 +11296,6 @@
 			(justify left bottom)
 		)
 		(uuid "f8de789d-8dfd-4231-a02c-d008b35e06e1")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 304.8 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7e061a0c-6413-55f8-af6a-96d7540f9b76")
-		(property "Reference" "TP2"
-			(at 308.61 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 308.61 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 308.61 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 308.61 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f1ac3f2c-dc62-4840-b6cc-3561a9357ef1")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 304.8 241.3) (xy 304.8 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7acaf7f-59e5-44ff-a8e8-b29afad4244b")
-	)
-	(label "+5V"
-		(at 304.8 243.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a382fc08-6233-4ee4-af17-8c8846a817d7")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 317.5 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b5285aca-93b4-5df6-8083-50f1a2b10743")
-		(property "Reference" "TP3"
-			(at 321.31 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 321.31 246.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 321.31 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 321.31 241.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b0f98319-bffc-4987-9436-3f98ebe29ad9")
-		)
-		(instances
-			(project "reloj-carro"
-				(path "/c8e71029-0c96-56c5-9a7b-e51aa4d84ee5"
-					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 317.5 241.3) (xy 317.5 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe1756a9-b305-486c-8d0e-f2baac35f961")
-	)
-	(global_label "+3.3V"
-		(shape input)
-		(at 317.5 243.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7ad27019-63ad-4b56-9f6e-43ad9225bc8f")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 317.5 243.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(hide yes)
-		)
-		)
 	)
 	(symbol
 		(lib_id "Analog_ADC:ADS1115IDGS")
@@ -12855,7 +12689,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF X7R 50V"
 			(at 334.01 182.88 0)
 			(effects
 				(font
@@ -13513,7 +13347,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF X7R 50V"
 			(at 359.41 182.88 0)
 			(effects
 				(font
@@ -14171,7 +14005,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF X7R 50V"
 			(at 384.81 182.88 0)
 			(effects
 				(font
@@ -14829,7 +14663,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF X7R 50V"
 			(at 407.67 182.88 0)
 			(effects
 				(font
