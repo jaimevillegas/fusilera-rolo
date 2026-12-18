@@ -1,6 +1,6 @@
 # Hoja de pedido a PCBWay (reloj-carro)
 
-Preparada el 17 dic 2026. Los archivos se generan con `python3 herramientas/exportar_pcbway_reloj_carro.py` (carpeta nueva en `reloj-carro/fabricacion/`, ignorada por git): rellena las zonas con `kicad-cli` y el `.kicad_dru`, comprueba que el DRC es el esperado (5 solapes de contorno aceptados, 0 abiertas, 0 de paridad) y exporta gerbers, taladros, BOM y posiciones. Lo marcado **por verificar** no está confirmado.
+Preparada el 17 dic 2026. Los archivos se generan con `python3 herramientas/exportar_pcbway_reloj_carro.py` (carpeta nueva en `reloj-carro/fabricacion/`, ignorada por git): rellena las zonas con `kicad-cli` y el `.kicad_dru`, comprueba que el DRC es el esperado (4 solapes de contorno aceptados, 0 abiertas, 0 de paridad) y exporta gerbers, taladros, BOM y posiciones. Lo marcado **por verificar** no está confirmado.
 
 ## 1. Fabricación (formulario del pedido)
 
@@ -13,7 +13,7 @@ Preparada el 17 dic 2026. Los archivos se generan con `python3 herramientas/expo
 | Taladro mínimo | 0,3 mm (vías de 0,6 mm) | Anillo de 0,15 mm, el mínimo estándar de PCBWay |
 | Acabado | Inmersión en oro (ENIG) | Recomendación mía por el paso de 0,5 mm de `U3` y el pad térmico de `U1`; **por verificar** si PCBWay lo aconseja |
 | Máscara / serigrafía | Verde y blanca | Sin coste extra |
-| Vías | Rellenas y cubiertas (tipo VII) en todas | P14; precio y rango de 0,3 mm **por verificar** en el presupuesto en línea |
+| Vías | Estándar, tapadas con máscara; **sin relleno** | P14 resuelto el 18 dic: ninguna vía queda dentro de un pad SMD (PCBWay pedía relleno, más de 100 USD, si las había) |
 | Tolerancia de contorno | ±0,2 mm (CNC) | |
 | Cobre al borde | 0,3 mm (PCBWay pide 0,25 mm) | Margen de 0,05 mm |
 
@@ -38,6 +38,6 @@ Preparada el 17 dic 2026. Los archivos se generan con `python3 herramientas/expo
 ## 4. Antes de enviar
 
 1. Revisar con el usuario los estados "por verificar" del BOM (§2) y decidir quién compra las piezas.
-2. Confirmar con PCBWay lo de §3 y el precio de las vías rellenas.
+2. Confirmar con PCBWay lo de §3. Enviarles por correo el juego completo de gerbers nuevo (sin vías en pads) para que retiren el cargo del relleno de vías.
 3. Generar de nuevo los archivos si el PCB cambia (la herramienta se niega a escribir en una carpeta existente).
 4. Pruebas de banco con las primeras placas: `pruebas-banco.md`.
